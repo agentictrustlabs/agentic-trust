@@ -14,8 +14,8 @@
 <polygon fill="#ffffff" stroke="none" points="106.24,-252.8 106.24,-324.8 209.09,-324.8 209.09,-252.8 106.24,-252.8"/>
 <polygon fill="none" stroke="#294961" points="106.24,-252.8 106.24,-324.8 209.09,-324.8 209.09,-252.8 106.24,-252.8"/>
 <polygon fill="#294961" stroke="none" points="107.24,-291.8 107.24,-323.8 208.09,-323.8 208.09,-291.8 107.24,-291.8"/>
-<text xml:space="preserve" text-anchor="start" x="139.34" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="117.24" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Relationship</text>
+<text xml:space="preserve" text-anchor="start" x="139.34" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="117.24" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="80.85" lengthAdjust="spacingAndGlyphs">Relationship</text>
 </g>
 <!-- Association -->
 <g id="node2" class="node">
@@ -23,8 +23,8 @@
 <polygon fill="#ffffff" stroke="none" points="0,-126.4 0,-198.4 95.34,-198.4 95.34,-126.4 0,-126.4"/>
 <polygon fill="none" stroke="#294961" points="0,-126.4 0,-198.4 95.34,-198.4 95.34,-126.4 0,-126.4"/>
 <polygon fill="#294961" stroke="none" points="1,-165.4 1,-197.4 94.34,-197.4 94.34,-165.4 1,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="29.34" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Association</text>
+<text xml:space="preserve" text-anchor="start" x="29.34" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="73.34" lengthAdjust="spacingAndGlyphs">Association</text>
 </g>
 <!-- Relationship&#45;&gt;Association -->
 <g id="edge1" class="edge">
@@ -38,15 +38,15 @@
 <polygon fill="#ffffff" stroke="none" points="127.5,-126.4 127.5,-198.4 187.83,-198.4 187.83,-126.4 127.5,-126.4"/>
 <polygon fill="none" stroke="#294961" points="127.5,-126.4 127.5,-198.4 187.83,-198.4 187.83,-126.4 127.5,-126.4"/>
 <polygon fill="#294961" stroke="none" points="128.5,-165.4 128.5,-197.4 186.83,-197.4 186.83,-165.4 128.5,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="139.34" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="138.5" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Agent</text>
+<text xml:space="preserve" text-anchor="start" x="139.34" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="138.5" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="38.33" lengthAdjust="spacingAndGlyphs">Agent</text>
 </g>
 <!-- Relationship&#45;&gt;Agent -->
 <g id="edge2" class="edge">
 <title>Relationship&#45;&gt;Agent</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M157.67,-252.82C157.67,-238.79 157.67,-222.45 157.67,-207.62"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="157.67,-199.7 161.27,-207.7 157.82,-202.12 157.82,-207.7 157.67,-207.7 157.52,-207.7 157.52,-202.12 154.07,-207.7 157.67,-199.7"/>
-<text xml:space="preserve" text-anchor="middle" x="197.66" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;hasParticipant &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="197.66" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="79.98" lengthAdjust="spacingAndGlyphs"> &#160;hasParticipant &#160;</text>
 </g>
 <!-- QualifiedParticipation -->
 <g id="node4" class="node">
@@ -54,15 +54,15 @@
 <polygon fill="#ffffff" stroke="none" points="219.59,-126.4 219.59,-198.4 385.75,-198.4 385.75,-126.4 219.59,-126.4"/>
 <polygon fill="none" stroke="#294961" points="219.59,-126.4 219.59,-198.4 385.75,-198.4 385.75,-126.4 219.59,-126.4"/>
 <polygon fill="#294961" stroke="none" points="220.59,-165.4 220.59,-197.4 384.75,-197.4 384.75,-165.4 220.59,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="284.34" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="230.59" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">QualifiedParticipation</text>
+<text xml:space="preserve" text-anchor="start" x="284.34" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="230.59" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="144.16" lengthAdjust="spacingAndGlyphs">QualifiedParticipation</text>
 </g>
 <!-- Relationship&#45;&gt;QualifiedParticipation -->
 <g id="edge3" class="edge">
 <title>Relationship&#45;&gt;QualifiedParticipation</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M208.99,-259.63C221.55,-251.7 234.57,-242.55 245.67,-232.8 254.91,-224.68 263.87,-214.98 271.84,-205.43"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="276.73,-199.42 274.47,-207.9 275.32,-201.39 271.8,-205.72 271.68,-205.63 271.56,-205.53 275.09,-201.2 268.89,-203.35 276.73,-199.42"/>
-<text xml:space="preserve" text-anchor="middle" x="317.72" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;qualifiedParticipation &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="317.72" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="115.97" lengthAdjust="spacingAndGlyphs"> &#160;qualifiedParticipation &#160;</text>
 </g>
 <!-- Attestation -->
 <g id="node6" class="node">
@@ -70,15 +70,15 @@
 <polygon fill="#ffffff" stroke="none" points="1.26,0 1.26,-72 94.08,-72 94.08,0 1.26,0"/>
 <polygon fill="none" stroke="#294961" points="1.26,0 1.26,-72 94.08,-72 94.08,0 1.26,0"/>
 <polygon fill="#294961" stroke="none" points="2.26,-39 2.26,-71 93.08,-71 93.08,-39 2.26,-39"/>
-<text xml:space="preserve" text-anchor="start" x="29.34" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="12.26" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Attestation</text>
+<text xml:space="preserve" text-anchor="start" x="29.34" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="12.26" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="70.82" lengthAdjust="spacingAndGlyphs">Attestation</text>
 </g>
 <!-- Association&#45;&gt;Attestation -->
 <g id="edge5" class="edge">
 <title>Association&#45;&gt;Attestation</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M47.67,-126.42C47.67,-112.39 47.67,-96.05 47.67,-81.22"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="47.67,-73.3 51.27,-81.3 47.82,-75.72 47.82,-81.3 47.67,-81.3 47.52,-81.3 47.52,-75.72 44.07,-81.3 47.67,-73.3"/>
-<text xml:space="preserve" text-anchor="middle" x="95.66" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;sourceAttestation &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="95.66" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="95.98" lengthAdjust="spacingAndGlyphs"> &#160;sourceAttestation &#160;</text>
 </g>
 <!-- AgentRole -->
 <g id="node5" class="node">
@@ -86,15 +86,15 @@
 <polygon fill="#ffffff" stroke="none" points="257.93,0 257.93,-72 347.41,-72 347.41,0 257.93,0"/>
 <polygon fill="none" stroke="#294961" points="257.93,0 257.93,-72 347.41,-72 347.41,0 257.93,0"/>
 <polygon fill="#294961" stroke="none" points="258.93,-39 258.93,-71 346.41,-71 346.41,-39 258.93,-39"/>
-<text xml:space="preserve" text-anchor="start" x="284.34" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="268.93" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">AgentRole</text>
+<text xml:space="preserve" text-anchor="start" x="284.34" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="268.93" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="67.49" lengthAdjust="spacingAndGlyphs">AgentRole</text>
 </g>
 <!-- QualifiedParticipation&#45;&gt;AgentRole -->
 <g id="edge4" class="edge">
 <title>QualifiedParticipation&#45;&gt;AgentRole</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M302.67,-126.42C302.67,-112.39 302.67,-96.05 302.67,-81.22"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="302.67,-73.3 306.27,-81.3 302.82,-75.72 302.82,-81.3 302.67,-81.3 302.52,-81.3 302.52,-75.72 299.07,-81.3 302.67,-73.3"/>
-<text xml:space="preserve" text-anchor="middle" x="350.32" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;participationRole &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="350.32" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="95.31" lengthAdjust="spacingAndGlyphs"> &#160;participationRole &#160;</text>
 </g>
 </g>
 </svg>

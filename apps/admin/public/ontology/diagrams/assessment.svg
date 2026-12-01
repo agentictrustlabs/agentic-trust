@@ -14,8 +14,8 @@
 <polygon fill="#ffffff" stroke="none" points="121.08,-252.8 121.08,-324.8 216.41,-324.8 216.41,-252.8 121.08,-252.8"/>
 <polygon fill="none" stroke="#294961" points="121.08,-252.8 121.08,-324.8 216.41,-324.8 216.41,-252.8 121.08,-252.8"/>
 <polygon fill="#294961" stroke="none" points="122.08,-291.8 122.08,-323.8 215.41,-323.8 215.41,-291.8 122.08,-291.8"/>
-<text xml:space="preserve" text-anchor="start" x="150.42" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="132.08" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Assessment</text>
+<text xml:space="preserve" text-anchor="start" x="150.42" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="132.08" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="73.33" lengthAdjust="spacingAndGlyphs">Assessment</text>
 </g>
 <!-- AssessmentMethodology -->
 <g id="node2" class="node">
@@ -23,15 +23,15 @@
 <polygon fill="#ffffff" stroke="none" points="0,-126.4 0,-198.4 179.49,-198.4 179.49,-126.4 0,-126.4"/>
 <polygon fill="none" stroke="#294961" points="0,-126.4 0,-198.4 179.49,-198.4 179.49,-126.4 0,-126.4"/>
 <polygon fill="#294961" stroke="none" points="1,-165.4 1,-197.4 178.49,-197.4 178.49,-165.4 1,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="71.42" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">AssessmentMethodology</text>
+<text xml:space="preserve" text-anchor="start" x="71.42" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="157.49" lengthAdjust="spacingAndGlyphs">AssessmentMethodology</text>
 </g>
 <!-- Assessment&#45;&gt;AssessmentMethodology -->
 <g id="edge1" class="edge">
 <title>Assessment&#45;&gt;AssessmentMethodology</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M121.38,-257.51C113.26,-250.33 105.74,-242.04 100.42,-232.8 96.04,-225.2 93.27,-216.39 91.57,-207.64"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="90.35,-199.81 95.14,-207.16 90.87,-202.18 91.73,-207.69 91.58,-207.72 91.43,-207.74 90.57,-202.22 88.02,-208.27 90.35,-199.81"/>
-<text xml:space="preserve" text-anchor="middle" x="149.08" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;usesMethodology &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="149.08" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="97.33" lengthAdjust="spacingAndGlyphs"> &#160;usesMethodology &#160;</text>
 </g>
 <!-- prov:Entity -->
 <g id="node3" class="node">
@@ -39,15 +39,15 @@
 <polygon fill="#ffffff" stroke="none" points="211.86,-126.4 211.86,-198.4 281.63,-198.4 281.63,-126.4 211.86,-126.4"/>
 <polygon fill="none" stroke="#00726b" points="211.86,-126.4 211.86,-198.4 281.63,-198.4 281.63,-126.4 211.86,-126.4"/>
 <polygon fill="#00726b" stroke="none" points="212.86,-165.4 212.86,-197.4 280.63,-197.4 280.63,-165.4 212.86,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="222.86" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">prov · class</text>
-<text xml:space="preserve" text-anchor="start" x="226.74" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Entity</text>
+<text xml:space="preserve" text-anchor="start" x="222.86" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="47.77" lengthAdjust="spacingAndGlyphs">prov · class</text>
+<text xml:space="preserve" text-anchor="start" x="226.74" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="40" lengthAdjust="spacingAndGlyphs">Entity</text>
 </g>
 <!-- Assessment&#45;&gt;prov:Entity -->
 <g id="edge2" class="edge">
 <title>Assessment&#45;&gt;prov:Entity</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M190.68,-252.82C199.81,-238.25 210.5,-221.21 220.08,-205.93"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="224.13,-199.46 222.93,-208.15 222.98,-201.59 220.01,-206.32 219.88,-206.24 219.76,-206.16 222.72,-201.43 216.83,-204.33 224.13,-199.46"/>
-<text xml:space="preserve" text-anchor="middle" x="258.4" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;assessmentTarget &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="258.4" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="96.64" lengthAdjust="spacingAndGlyphs"> &#160;assessmentTarget &#160;</text>
 </g>
 <!-- AssessmentResult -->
 <g id="node4" class="node">
@@ -55,8 +55,8 @@
 <polygon fill="#ffffff" stroke="none" points="313.67,-126.4 313.67,-198.4 449.83,-198.4 449.83,-126.4 313.67,-126.4"/>
 <polygon fill="none" stroke="#294961" points="313.67,-126.4 313.67,-198.4 449.83,-198.4 449.83,-126.4 313.67,-126.4"/>
 <polygon fill="#294961" stroke="none" points="314.67,-165.4 314.67,-197.4 448.83,-197.4 448.83,-165.4 314.67,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="363.42" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="324.67" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">AssessmentResult</text>
+<text xml:space="preserve" text-anchor="start" x="363.42" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="324.67" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="114.16" lengthAdjust="spacingAndGlyphs">AssessmentResult</text>
 </g>
 <!-- AssessmentDatum -->
 <g id="node5" class="node">
@@ -64,15 +64,15 @@
 <polygon fill="#ffffff" stroke="none" points="403,0 403,-72 542.49,-72 542.49,0 403,0"/>
 <polygon fill="none" stroke="#294961" points="403,0 403,-72 542.49,-72 542.49,0 403,0"/>
 <polygon fill="#294961" stroke="none" points="404,-39 404,-71 541.49,-71 541.49,-39 404,-39"/>
-<text xml:space="preserve" text-anchor="start" x="454.42" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="414" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">AssessmentDatum</text>
+<text xml:space="preserve" text-anchor="start" x="454.42" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="414" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="117.5" lengthAdjust="spacingAndGlyphs">AssessmentDatum</text>
 </g>
 <!-- AssessmentResult&#45;&gt;AssessmentDatum -->
 <g id="edge3" class="edge">
 <title>AssessmentResult&#45;&gt;AssessmentDatum</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M407.34,-126.42C418.09,-111.72 430.69,-94.49 441.94,-79.11"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="446.41,-73 444.59,-81.58 445.11,-75.04 441.81,-79.54 441.69,-79.46 441.57,-79.37 444.86,-74.86 438.78,-77.33 446.41,-73"/>
-<text xml:space="preserve" text-anchor="middle" x="460.3" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;hasDatum &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="460.3" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="60.66" lengthAdjust="spacingAndGlyphs"> &#160;hasDatum &#160;</text>
 </g>
 <!-- TrustScore -->
 <g id="node6" class="node">
@@ -80,8 +80,8 @@
 <polygon fill="#ffffff" stroke="none" points="425.92,-252.8 425.92,-324.8 519.57,-324.8 519.57,-252.8 425.92,-252.8"/>
 <polygon fill="none" stroke="#294961" points="425.92,-252.8 425.92,-324.8 519.57,-324.8 519.57,-252.8 425.92,-252.8"/>
 <polygon fill="#294961" stroke="none" points="426.92,-291.8 426.92,-323.8 518.57,-323.8 518.57,-291.8 426.92,-291.8"/>
-<text xml:space="preserve" text-anchor="start" x="454.42" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="436.92" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">TrustScore</text>
+<text xml:space="preserve" text-anchor="start" x="454.42" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="436.92" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="71.65" lengthAdjust="spacingAndGlyphs">TrustScore</text>
 </g>
 <!-- TrustScore&#45;&gt;AssessmentResult -->
 <g id="edge4" class="edge">
@@ -95,15 +95,15 @@
 <polygon fill="#ffffff" stroke="none" points="481.42,-126.4 481.42,-198.4 650.08,-198.4 650.08,-126.4 481.42,-126.4"/>
 <polygon fill="none" stroke="#294961" points="481.42,-126.4 481.42,-198.4 650.08,-198.4 650.08,-126.4 481.42,-126.4"/>
 <polygon fill="#294961" stroke="none" points="482.42,-165.4 482.42,-197.4 649.08,-197.4 649.08,-165.4 482.42,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="547.42" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="492.42" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">TrustScoreComponent</text>
+<text xml:space="preserve" text-anchor="start" x="547.42" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="492.42" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="146.66" lengthAdjust="spacingAndGlyphs">TrustScoreComponent</text>
 </g>
 <!-- TrustScore&#45;&gt;TrustScoreComponent -->
 <g id="edge5" class="edge">
 <title>TrustScore&#45;&gt;TrustScoreComponent</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M498.9,-252.82C509.89,-238.12 522.76,-220.89 534.27,-205.51"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="538.84,-199.39 536.93,-207.95 537.51,-201.41 534.17,-205.89 534.05,-205.8 533.93,-205.71 537.27,-201.23 531.17,-203.64 538.84,-199.39"/>
-<text xml:space="preserve" text-anchor="middle" x="568.69" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;scoreComponent &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="568.69" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="93.32" lengthAdjust="spacingAndGlyphs"> &#160;scoreComponent &#160;</text>
 </g>
 <!-- TrustScoreComponent&#45;&gt;AssessmentDatum -->
 <g id="edge6" class="edge">

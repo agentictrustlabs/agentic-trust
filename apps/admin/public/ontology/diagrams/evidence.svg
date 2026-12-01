@@ -14,8 +14,8 @@
 <polygon fill="#ffffff" stroke="none" points="146.99,-252.8 146.99,-324.8 205.65,-324.8 205.65,-252.8 146.99,-252.8"/>
 <polygon fill="none" stroke="#294961" points="146.99,-252.8 146.99,-324.8 205.65,-324.8 205.65,-252.8 146.99,-252.8"/>
 <polygon fill="#294961" stroke="none" points="147.99,-291.8 147.99,-323.8 204.65,-323.8 204.65,-291.8 147.99,-291.8"/>
-<text xml:space="preserve" text-anchor="start" x="157.99" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="161.73" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Skill</text>
+<text xml:space="preserve" text-anchor="start" x="157.99" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="161.73" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="29.19" lengthAdjust="spacingAndGlyphs">Skill</text>
 </g>
 <!-- ContentCommitment -->
 <g id="node2" class="node">
@@ -23,15 +23,15 @@
 <polygon fill="#ffffff" stroke="none" points="0,-126.4 0,-198.4 158.64,-198.4 158.64,-126.4 0,-126.4"/>
 <polygon fill="none" stroke="#294961" points="0,-126.4 0,-198.4 158.64,-198.4 158.64,-126.4 0,-126.4"/>
 <polygon fill="#294961" stroke="none" points="1,-165.4 1,-197.4 157.64,-197.4 157.64,-165.4 1,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="60.99" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">ContentCommitment</text>
+<text xml:space="preserve" text-anchor="start" x="60.99" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="136.64" lengthAdjust="spacingAndGlyphs">ContentCommitment</text>
 </g>
 <!-- Skill&#45;&gt;ContentCommitment -->
 <g id="edge1" class="edge">
 <title>Skill&#45;&gt;ContentCommitment</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M149.04,-252.82C137.58,-238.12 124.15,-220.89 112.15,-205.51"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="107.37,-199.37 115.13,-203.47 108.97,-201.18 112.41,-205.59 112.29,-205.68 112.17,-205.77 108.73,-201.37 109.45,-207.89 107.37,-199.37"/>
-<text xml:space="preserve" text-anchor="middle" x="169.06" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;committedAs &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="169.06" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="76.66" lengthAdjust="spacingAndGlyphs"> &#160;committedAs &#160;</text>
 </g>
 <!-- TransparencyLogLeaf -->
 <g id="node3" class="node">
@@ -39,15 +39,15 @@
 <polygon fill="#ffffff" stroke="none" points="190.24,-126.4 190.24,-198.4 356.4,-198.4 356.4,-126.4 190.24,-126.4"/>
 <polygon fill="none" stroke="#294961" points="190.24,-126.4 190.24,-198.4 356.4,-198.4 356.4,-126.4 190.24,-126.4"/>
 <polygon fill="#294961" stroke="none" points="191.24,-165.4 191.24,-197.4 355.4,-197.4 355.4,-165.4 191.24,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="254.99" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="201.24" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">TransparencyLogLeaf</text>
+<text xml:space="preserve" text-anchor="start" x="254.99" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="201.24" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="144.16" lengthAdjust="spacingAndGlyphs">TransparencyLogLeaf</text>
 </g>
 <!-- Skill&#45;&gt;TransparencyLogLeaf -->
 <g id="edge2" class="edge">
 <title>Skill&#45;&gt;TransparencyLogLeaf</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M203.6,-252.82C215.06,-238.12 228.49,-220.89 240.49,-205.51"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="245.27,-199.37 243.19,-207.89 243.91,-201.37 240.47,-205.77 240.35,-205.68 240.24,-205.59 243.67,-201.18 237.51,-203.47 245.27,-199.37"/>
-<text xml:space="preserve" text-anchor="middle" x="256.73" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;loggedAs &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="256.73" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="58" lengthAdjust="spacingAndGlyphs"> &#160;loggedAs &#160;</text>
 </g>
 <!-- Attestation -->
 <g id="node4" class="node">
@@ -55,8 +55,8 @@
 <polygon fill="#ffffff" stroke="none" points="387.91,-126.4 387.91,-198.4 480.73,-198.4 480.73,-126.4 387.91,-126.4"/>
 <polygon fill="none" stroke="#294961" points="387.91,-126.4 387.91,-198.4 480.73,-198.4 480.73,-126.4 387.91,-126.4"/>
 <polygon fill="#294961" stroke="none" points="388.91,-165.4 388.91,-197.4 479.73,-197.4 479.73,-165.4 388.91,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="415.99" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="398.91" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Attestation</text>
+<text xml:space="preserve" text-anchor="start" x="415.99" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="398.91" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="70.82" lengthAdjust="spacingAndGlyphs">Attestation</text>
 </g>
 <!-- Agent -->
 <g id="node5" class="node">
@@ -64,15 +64,15 @@
 <polygon fill="#ffffff" stroke="none" points="355.16,0 355.16,-72 415.48,-72 415.48,0 355.16,0"/>
 <polygon fill="none" stroke="#294961" points="355.16,0 355.16,-72 415.48,-72 415.48,0 355.16,0"/>
 <polygon fill="#294961" stroke="none" points="356.16,-39 356.16,-71 414.48,-71 414.48,-39 356.16,-39"/>
-<text xml:space="preserve" text-anchor="start" x="366.99" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="366.16" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Agent</text>
+<text xml:space="preserve" text-anchor="start" x="366.99" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="366.16" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="38.33" lengthAdjust="spacingAndGlyphs">Agent</text>
 </g>
 <!-- Attestation&#45;&gt;Agent -->
 <g id="edge3" class="edge">
 <title>Attestation&#45;&gt;Agent</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M402.96,-126.49C398.63,-120.16 394.73,-113.35 391.99,-106.4 388.89,-98.55 386.98,-89.82 385.85,-81.28"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="385.04,-73.35 389.43,-80.94 385.43,-75.74 386,-81.29 385.85,-81.31 385.7,-81.32 385.14,-75.77 382.27,-81.68 385.04,-73.35"/>
-<text xml:space="preserve" text-anchor="middle" x="420.65" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;signedBy &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="420.65" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="57.33" lengthAdjust="spacingAndGlyphs"> &#160;signedBy &#160;</text>
 </g>
 <!-- prov:Entity -->
 <g id="node6" class="node">
@@ -80,15 +80,15 @@
 <polygon fill="#ffffff" stroke="none" points="447.44,0 447.44,-72 517.2,-72 517.2,0 447.44,0"/>
 <polygon fill="none" stroke="#00726b" points="447.44,0 447.44,-72 517.2,-72 517.2,0 447.44,0"/>
 <polygon fill="#00726b" stroke="none" points="448.44,-39 448.44,-71 516.2,-71 516.2,-39 448.44,-39"/>
-<text xml:space="preserve" text-anchor="start" x="458.44" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white">prov · class</text>
-<text xml:space="preserve" text-anchor="start" x="462.32" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Entity</text>
+<text xml:space="preserve" text-anchor="start" x="458.44" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="47.77" lengthAdjust="spacingAndGlyphs">prov · class</text>
+<text xml:space="preserve" text-anchor="start" x="462.32" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="40" lengthAdjust="spacingAndGlyphs">Entity</text>
 </g>
 <!-- Attestation&#45;&gt;prov:Entity -->
 <g id="edge4" class="edge">
 <title>Attestation&#45;&gt;prov:Entity</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M447.82,-126.42C453.34,-112.12 459.77,-95.43 465.59,-80.37"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="468.35,-73.2 468.83,-81.96 467.62,-75.51 465.61,-80.72 465.47,-80.66 465.33,-80.61 467.34,-75.4 462.11,-79.37 468.35,-73.2"/>
-<text xml:space="preserve" text-anchor="middle" x="480.76" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;attests &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="480.76" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="41.99" lengthAdjust="spacingAndGlyphs"> &#160;attests &#160;</text>
 </g>
 <!-- TrustAssertion -->
 <g id="node7" class="node">
@@ -96,8 +96,8 @@
 <polygon fill="#ffffff" stroke="none" points="374.99,-252.8 374.99,-324.8 493.65,-324.8 493.65,-252.8 374.99,-252.8"/>
 <polygon fill="none" stroke="#294961" points="374.99,-252.8 374.99,-324.8 493.65,-324.8 493.65,-252.8 374.99,-252.8"/>
 <polygon fill="#294961" stroke="none" points="375.99,-291.8 375.99,-323.8 492.65,-323.8 492.65,-291.8 375.99,-291.8"/>
-<text xml:space="preserve" text-anchor="start" x="415.99" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="385.99" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">TrustAssertion</text>
+<text xml:space="preserve" text-anchor="start" x="415.99" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="385.99" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="96.67" lengthAdjust="spacingAndGlyphs">TrustAssertion</text>
 </g>
 <!-- TrustAssertion&#45;&gt;Attestation -->
 <g id="edge5" class="edge">

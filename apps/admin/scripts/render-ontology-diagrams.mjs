@@ -22,7 +22,21 @@ for (const { id, title, edges } of topics) {
     rows.push(`${quote(from)} -> ${quote(to)} [${style}];`);
   }
   rows.push('}');
-  const svg = execFileSync('dot', ['-Tsvg'], { input: rows.join('\n'), encoding: 'utf8' })
+  const render = format => execFileSync('dot', ['-T' + format], { input: rows.join('\n'), encoding: 'utf8' });
+  const layout = JSON.parse(render('json'));
+  // SVG viewers substitute fonts. Preserve the width that Graphviz reserved for each label.
+  const widths = new Map();
+  for (const item of [...layout.objects, ...layout.edges]) {
+    for (const draw of item._ldraw_ || []) {
+      if (draw.op === 'T') widths.set(draw.text, draw.width);
+    }
+  }
+  const svg = render('svg')
+    .replace(/<text ([^>]+)>([^<]+)<\/text>/g, (element, attrs, label) => {
+      const width = widths.get(label.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replaceAll('\u00a0', ' '));
+      if (!width) throw new Error('Missing layout width for ' + label);
+      return `<text ${attrs} textLength="${width}" lengthAdjust="spacingAndGlyphs">${label}</text>`;
+    })
     .replace(/<title>Ontology<\/title>/, `<title>${title.replaceAll('&', '&amp;')}</title>`);
   writeFileSync(new URL(`../public/ontology/diagrams/${id}.svg`, import.meta.url), svg);
 }

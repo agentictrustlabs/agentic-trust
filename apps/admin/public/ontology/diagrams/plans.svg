@@ -14,8 +14,8 @@
 <polygon fill="#ffffff" stroke="none" points="117.98,-126.4 117.98,-198.4 255,-198.4 255,-126.4 117.98,-126.4"/>
 <polygon fill="none" stroke="#294961" points="117.98,-126.4 117.98,-198.4 255,-198.4 255,-126.4 117.98,-126.4"/>
 <polygon fill="#294961" stroke="none" points="118.98,-165.4 118.98,-197.4 254,-197.4 254,-165.4 118.98,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="168.17" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="128.98" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">CoordinationPlan</text>
+<text xml:space="preserve" text-anchor="start" x="168.17" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="128.98" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="115.02" lengthAdjust="spacingAndGlyphs">CoordinationPlan</text>
 </g>
 <!-- p&#45;plan:Plan -->
 <g id="node2" class="node">
@@ -23,8 +23,8 @@
 <polygon fill="#ffffff" stroke="none" points="97,0 97,-72 173.99,-72 173.99,0 97,0"/>
 <polygon fill="none" stroke="#00726b" points="97,0 97,-72 173.99,-72 173.99,0 97,0"/>
 <polygon fill="#00726b" stroke="none" points="98,-39 98,-71 172.99,-71 172.99,-39 98,-39"/>
-<text xml:space="preserve" text-anchor="start" x="108" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white">p&#45;plan · class</text>
-<text xml:space="preserve" text-anchor="start" x="120.91" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Plan</text>
+<text xml:space="preserve" text-anchor="start" x="108" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="54.99" lengthAdjust="spacingAndGlyphs">p&#45;plan · class</text>
+<text xml:space="preserve" text-anchor="start" x="120.91" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="29.17" lengthAdjust="spacingAndGlyphs">Plan</text>
 </g>
 <!-- CoordinationPlan&#45;&gt;p&#45;plan:Plan -->
 <g id="edge1" class="edge">
@@ -38,15 +38,15 @@
 <polygon fill="#ffffff" stroke="none" points="205.91,0 205.91,-72 267.08,-72 267.08,0 205.91,0"/>
 <polygon fill="none" stroke="#294961" points="205.91,0 205.91,-72 267.08,-72 267.08,0 205.91,0"/>
 <polygon fill="#294961" stroke="none" points="206.91,-39 206.91,-71 266.08,-71 266.08,-39 206.91,-39"/>
-<text xml:space="preserve" text-anchor="start" x="218.17" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="216.91" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Intent</text>
+<text xml:space="preserve" text-anchor="start" x="218.17" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="216.91" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="39.17" lengthAdjust="spacingAndGlyphs">Intent</text>
 </g>
 <!-- CoordinationPlan&#45;&gt;Intent -->
 <g id="edge4" class="edge">
 <title>CoordinationPlan&#45;&gt;Intent</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M200.55,-126.42C206.3,-112.12 213.01,-95.43 219.06,-80.37"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="221.95,-73.19 222.3,-81.96 221.18,-75.49 219.1,-80.67 218.96,-80.61 218.82,-80.56 220.91,-75.38 215.62,-79.27 221.95,-73.19"/>
-<text xml:space="preserve" text-anchor="middle" x="255.98" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;addressesIntent &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="255.98" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="85.97" lengthAdjust="spacingAndGlyphs"> &#160;addressesIntent &#160;</text>
 </g>
 <!-- PlanStep -->
 <g id="node3" class="node">
@@ -54,15 +54,15 @@
 <polygon fill="#ffffff" stroke="none" points="25.74,-252.8 25.74,-324.8 105.25,-324.8 105.25,-252.8 25.74,-252.8"/>
 <polygon fill="none" stroke="#294961" points="25.74,-252.8 25.74,-324.8 105.25,-324.8 105.25,-252.8 25.74,-252.8"/>
 <polygon fill="#294961" stroke="none" points="26.74,-291.8 26.74,-323.8 104.25,-323.8 104.25,-291.8 26.74,-291.8"/>
-<text xml:space="preserve" text-anchor="start" x="47.17" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="36.74" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">PlanStep</text>
+<text xml:space="preserve" text-anchor="start" x="47.17" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="36.74" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="57.51" lengthAdjust="spacingAndGlyphs">PlanStep</text>
 </g>
 <!-- PlanStep&#45;&gt;CoordinationPlan -->
 <g id="edge3" class="edge">
 <title>PlanStep&#45;&gt;CoordinationPlan</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M72.1,-252.81C75.65,-240.93 81.04,-228.2 89.17,-218.4 95.34,-210.97 102.78,-204.35 110.78,-198.5"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="116.95,-194.25 112.41,-201.75 115.05,-195.74 110.45,-198.91 110.36,-198.79 110.28,-198.66 114.88,-195.5 108.32,-195.82 116.95,-194.25"/>
-<text xml:space="preserve" text-anchor="middle" x="143.83" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;p&#45;plan:isStepOfPlan &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="143.83" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="109.32" lengthAdjust="spacingAndGlyphs"> &#160;p&#45;plan:isStepOfPlan &#160;</text>
 </g>
 <!-- p&#45;plan:Step -->
 <g id="node4" class="node">
@@ -70,8 +70,8 @@
 <polygon fill="#ffffff" stroke="none" points="0,-126.4 0,-198.4 76.99,-198.4 76.99,-126.4 0,-126.4"/>
 <polygon fill="none" stroke="#00726b" points="0,-126.4 0,-198.4 76.99,-198.4 76.99,-126.4 0,-126.4"/>
 <polygon fill="#00726b" stroke="none" points="1,-165.4 1,-197.4 75.99,-197.4 75.99,-165.4 1,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="11" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">p&#45;plan · class</text>
-<text xml:space="preserve" text-anchor="start" x="24.32" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Step</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="54.99" lengthAdjust="spacingAndGlyphs">p&#45;plan · class</text>
+<text xml:space="preserve" text-anchor="start" x="24.32" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="28.34" lengthAdjust="spacingAndGlyphs">Step</text>
 </g>
 <!-- PlanStep&#45;&gt;p&#45;plan:Step -->
 <g id="edge2" class="edge">
@@ -85,15 +85,15 @@
 <polygon fill="#ffffff" stroke="none" points="274.67,-252.8 274.67,-324.8 398.32,-324.8 398.32,-252.8 274.67,-252.8"/>
 <polygon fill="none" stroke="#294961" points="274.67,-252.8 274.67,-324.8 398.32,-324.8 398.32,-252.8 274.67,-252.8"/>
 <polygon fill="#294961" stroke="none" points="275.67,-291.8 275.67,-323.8 397.32,-323.8 397.32,-291.8 275.67,-291.8"/>
-<text xml:space="preserve" text-anchor="start" x="318.17" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="285.67" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">ExecutionTrace</text>
+<text xml:space="preserve" text-anchor="start" x="318.17" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="285.67" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="101.65" lengthAdjust="spacingAndGlyphs">ExecutionTrace</text>
 </g>
 <!-- ExecutionTrace&#45;&gt;CoordinationPlan -->
 <g id="edge5" class="edge">
 <title>ExecutionTrace&#45;&gt;CoordinationPlan</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M291.91,-252.85C283.64,-246.25 275.11,-239.36 267.18,-232.8 256.2,-223.72 244.51,-213.82 233.54,-204.41"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="227.65,-199.34 236.06,-201.83 229.58,-200.8 233.81,-204.45 233.71,-204.56 233.62,-204.67 229.38,-201.03 231.37,-207.29 227.65,-199.34"/>
-<text xml:space="preserve" text-anchor="middle" x="297.84" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;tracesPlan &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="297.84" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="61.31" lengthAdjust="spacingAndGlyphs"> &#160;tracesPlan &#160;</text>
 </g>
 <!-- ep&#45;plan:ExecutionTraceBundle -->
 <g id="node7" class="node">
@@ -101,8 +101,8 @@
 <polygon fill="#ffffff" stroke="none" points="408.74,-126.4 408.74,-198.4 578.24,-198.4 578.24,-126.4 408.74,-126.4"/>
 <polygon fill="none" stroke="#00726b" points="408.74,-126.4 408.74,-198.4 578.24,-198.4 578.24,-126.4 408.74,-126.4"/>
 <polygon fill="#00726b" stroke="none" points="409.74,-165.4 409.74,-197.4 577.24,-197.4 577.24,-165.4 409.74,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="463.78" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">ep&#45;plan · class</text>
-<text xml:space="preserve" text-anchor="start" x="419.74" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">ExecutionTraceBundle</text>
+<text xml:space="preserve" text-anchor="start" x="463.78" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="59.42" lengthAdjust="spacingAndGlyphs">ep&#45;plan · class</text>
+<text xml:space="preserve" text-anchor="start" x="419.74" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="147.5" lengthAdjust="spacingAndGlyphs">ExecutionTraceBundle</text>
 </g>
 <!-- ExecutionTrace&#45;&gt;ep&#45;plan:ExecutionTraceBundle -->
 <g id="edge6" class="edge">
@@ -116,15 +116,15 @@
 <polygon fill="#ffffff" stroke="none" points="296.33,-126.4 296.33,-198.4 376.65,-198.4 376.65,-126.4 296.33,-126.4"/>
 <polygon fill="none" stroke="#294961" points="296.33,-126.4 296.33,-198.4 376.65,-198.4 376.65,-126.4 296.33,-126.4"/>
 <polygon fill="#294961" stroke="none" points="297.33,-165.4 297.33,-197.4 375.65,-197.4 375.65,-165.4 297.33,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="318.17" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="307.33" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Outcome</text>
+<text xml:space="preserve" text-anchor="start" x="318.17" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="307.33" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="58.32" lengthAdjust="spacingAndGlyphs">Outcome</text>
 </g>
 <!-- ExecutionTrace&#45;&gt;Outcome -->
 <g id="edge7" class="edge">
 <title>ExecutionTrace&#45;&gt;Outcome</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M336.49,-252.82C336.49,-238.79 336.49,-222.45 336.49,-207.62"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="336.49,-199.7 340.09,-207.7 336.64,-202.12 336.64,-207.7 336.49,-207.7 336.34,-207.7 336.34,-202.12 332.89,-207.7 336.49,-199.7"/>
-<text xml:space="preserve" text-anchor="middle" x="363.15" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;achieves &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="363.15" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="53.31" lengthAdjust="spacingAndGlyphs"> &#160;achieves &#160;</text>
 </g>
 </g>
 </svg>

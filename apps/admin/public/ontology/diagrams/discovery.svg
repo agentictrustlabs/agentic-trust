@@ -14,8 +14,8 @@
 <polygon fill="#ffffff" stroke="none" points="155.25,-252.8 155.25,-324.8 278.89,-324.8 278.89,-252.8 155.25,-252.8"/>
 <polygon fill="none" stroke="#294961" points="155.25,-252.8 155.25,-324.8 278.89,-324.8 278.89,-252.8 155.25,-252.8"/>
 <polygon fill="#294961" stroke="none" points="156.25,-291.8 156.25,-323.8 277.89,-323.8 277.89,-291.8 156.25,-291.8"/>
-<text xml:space="preserve" text-anchor="start" x="198.74" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="166.25" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">AgentDiscovery</text>
+<text xml:space="preserve" text-anchor="start" x="198.74" y="-303.8" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="166.25" y="-269.3" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="101.64" lengthAdjust="spacingAndGlyphs">AgentDiscovery</text>
 </g>
 <!-- DiscoveryQuery -->
 <g id="node2" class="node">
@@ -23,15 +23,15 @@
 <polygon fill="#ffffff" stroke="none" points="0,-126.4 0,-198.4 126.14,-198.4 126.14,-126.4 0,-126.4"/>
 <polygon fill="none" stroke="#294961" points="0,-126.4 0,-198.4 126.14,-198.4 126.14,-126.4 0,-126.4"/>
 <polygon fill="#294961" stroke="none" points="1,-165.4 1,-197.4 125.14,-197.4 125.14,-165.4 1,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="44.74" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="11" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">DiscoveryQuery</text>
+<text xml:space="preserve" text-anchor="start" x="44.74" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="11" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="104.14" lengthAdjust="spacingAndGlyphs">DiscoveryQuery</text>
 </g>
 <!-- AgentDiscovery&#45;&gt;DiscoveryQuery -->
 <g id="edge1" class="edge">
 <title>AgentDiscovery&#45;&gt;DiscoveryQuery</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M155.26,-252.97C145.64,-246.68 136.04,-239.86 127.43,-232.8 117.3,-224.5 107.25,-214.65 98.2,-205.01"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="92.87,-199.22 100.94,-202.67 94.62,-200.9 98.4,-205.01 98.29,-205.11 98.18,-205.21 94.4,-201.1 95.64,-207.54 92.87,-199.22"/>
-<text xml:space="preserve" text-anchor="middle" x="167.75" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;answersQuery &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="167.75" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="80.64" lengthAdjust="spacingAndGlyphs"> &#160;answersQuery &#160;</text>
 </g>
 <!-- SelectionPolicy -->
 <g id="node3" class="node">
@@ -39,15 +39,15 @@
 <polygon fill="#ffffff" stroke="none" points="157.75,-126.4 157.75,-198.4 276.39,-198.4 276.39,-126.4 157.75,-126.4"/>
 <polygon fill="none" stroke="#294961" points="157.75,-126.4 157.75,-198.4 276.39,-198.4 276.39,-126.4 157.75,-126.4"/>
 <polygon fill="#294961" stroke="none" points="158.75,-165.4 158.75,-197.4 275.39,-197.4 275.39,-165.4 158.75,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="198.74" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="168.75" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">SelectionPolicy</text>
+<text xml:space="preserve" text-anchor="start" x="198.74" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="168.75" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="96.64" lengthAdjust="spacingAndGlyphs">SelectionPolicy</text>
 </g>
 <!-- AgentDiscovery&#45;&gt;SelectionPolicy -->
 <g id="edge2" class="edge">
 <title>AgentDiscovery&#45;&gt;SelectionPolicy</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M216.6,-252.89C216.53,-246.22 216.46,-239.29 216.43,-232.8 216.38,-224.75 216.4,-216.17 216.46,-207.88"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="216.52,-199.93 220.06,-207.96 216.65,-202.35 216.61,-207.93 216.46,-207.93 216.31,-207.93 216.35,-202.35 212.86,-207.9 216.52,-199.93"/>
-<text xml:space="preserve" text-anchor="middle" x="277.75" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;appliedSelectionPolicy &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="277.75" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="122.64" lengthAdjust="spacingAndGlyphs"> &#160;appliedSelectionPolicy &#160;</text>
 </g>
 <!-- AgentCandidateSet -->
 <g id="node4" class="node">
@@ -55,15 +55,15 @@
 <polygon fill="#ffffff" stroke="none" points="308.57,-126.4 308.57,-198.4 455.57,-198.4 455.57,-126.4 308.57,-126.4"/>
 <polygon fill="none" stroke="#294961" points="308.57,-126.4 308.57,-198.4 455.57,-198.4 455.57,-126.4 308.57,-126.4"/>
 <polygon fill="#294961" stroke="none" points="309.57,-165.4 309.57,-197.4 454.57,-197.4 454.57,-165.4 309.57,-165.4"/>
-<text xml:space="preserve" text-anchor="start" x="363.74" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="319.57" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">AgentCandidateSet</text>
+<text xml:space="preserve" text-anchor="start" x="363.74" y="-177.4" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="319.57" y="-142.9" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="125" lengthAdjust="spacingAndGlyphs">AgentCandidateSet</text>
 </g>
 <!-- AgentDiscovery&#45;&gt;AgentCandidateSet -->
 <g id="edge3" class="edge">
 <title>AgentDiscovery&#45;&gt;AgentCandidateSet</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M278.75,-270.02C300.88,-261.41 324.83,-249.29 343.07,-232.8 351.15,-225.49 357.96,-216.09 363.51,-206.59"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="367.3,-199.65 366.62,-208.4 366.27,-201.84 363.59,-206.74 363.46,-206.67 363.33,-206.6 366.01,-201.7 360.3,-204.95 367.3,-199.65"/>
-<text xml:space="preserve" text-anchor="middle" x="430.6" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;generatedAgentCandidateSet &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="430.6" y="-222" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="151.95" lengthAdjust="spacingAndGlyphs"> &#160;generatedAgentCandidateSet &#160;</text>
 </g>
 <!-- Agent -->
 <g id="node5" class="node">
@@ -71,15 +71,15 @@
 <polygon fill="#ffffff" stroke="none" points="351.9,0 351.9,-72 412.23,-72 412.23,0 351.9,0"/>
 <polygon fill="none" stroke="#294961" points="351.9,0 351.9,-72 412.23,-72 412.23,0 351.9,0"/>
 <polygon fill="#294961" stroke="none" points="352.9,-39 352.9,-71 411.23,-71 411.23,-39 352.9,-39"/>
-<text xml:space="preserve" text-anchor="start" x="363.74" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white">at · class</text>
-<text xml:space="preserve" text-anchor="start" x="362.9" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00">Agent</text>
+<text xml:space="preserve" text-anchor="start" x="363.74" y="-51" font-family="Arial, sans-serif" font-size="10.00" fill="white" textLength="36.66" lengthAdjust="spacingAndGlyphs">at · class</text>
+<text xml:space="preserve" text-anchor="start" x="362.9" y="-16.5" font-family="Arial, sans-serif" font-weight="bold" font-size="15.00" textLength="38.33" lengthAdjust="spacingAndGlyphs">Agent</text>
 </g>
 <!-- AgentCandidateSet&#45;&gt;Agent -->
 <g id="edge4" class="edge">
 <title>AgentCandidateSet&#45;&gt;Agent</title>
 <path fill="none" stroke="#637a8d" stroke-width="1.3" d="M382.07,-126.42C382.07,-112.39 382.07,-96.05 382.07,-81.22"/>
 <polygon fill="#637a8d" stroke="#637a8d" stroke-width="1.3" points="382.07,-73.3 385.67,-81.3 382.22,-75.72 382.22,-81.3 382.07,-81.3 381.92,-81.3 381.92,-75.72 378.47,-81.3 382.07,-73.3"/>
-<text xml:space="preserve" text-anchor="middle" x="425.72" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c"> &#160;candidateAgent &#160;</text>
+<text xml:space="preserve" text-anchor="middle" x="425.72" y="-95.6" font-family="Arial, sans-serif" font-size="12.00" fill="#34475c" textLength="87.3" lengthAdjust="spacingAndGlyphs"> &#160;candidateAgent &#160;</text>
 </g>
 </g>
 </svg>
