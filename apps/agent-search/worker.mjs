@@ -43,7 +43,7 @@ async function search(request, env) {
 }
 
 async function pageContent(url) {
-  const response = await fetch(url, { redirect: 'error' });
+  const response = await fetch(url, { redirect: 'manual' });
   if (!response.ok) throw new Error(`Cannot index ${url.pathname}: ${response.status}`);
   const clean = new HTMLRewriter().on('script, style, nav, header, footer, svg, noscript, template', {
     element: element => element.remove(),
@@ -59,7 +59,7 @@ async function pageContent(url) {
 }
 
 async function sync(index) {
-  const response = await fetch(indexFeed, { redirect: 'error' });
+  const response = await fetch(indexFeed, { redirect: 'manual' });
   if (!response.ok) throw new Error('Cannot load public search inventory');
   const documents = await response.json();
   if (!Array.isArray(documents) || !documents.length) throw new Error('Empty public search inventory');
