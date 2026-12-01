@@ -59,7 +59,8 @@ export async function initWeb3Auth(): Promise<void> {
 export async function loginWithSocial(provider: 'google' | 'facebook' | 'twitter' | 'github'): Promise<void> {
   const sdk = await getWeb3Auth();
   try {
-    const connection = await sdk.connectTo('auth', { authConnection: provider });
+    // Skip enrollment during sign-in. Web3Auth still verifies previously enrolled wallets.
+    const connection = await sdk.connectTo('auth', { authConnection: provider, mfaLevel: 'none' });
     if (!connection?.ethereumProvider) throw new Error('Login cancelled');
   } catch (error) {
     if (error instanceof Error && /popup has been closed|closed by the user|user closed/i.test(error.message)) {

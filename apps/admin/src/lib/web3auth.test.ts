@@ -54,10 +54,10 @@ describe('Web3Auth sign-in', () => {
     }));
   });
 
-  it.each(['google', 'github', 'twitter', 'facebook'] as const)('opens the %s connection', async provider => {
+  it.each(['google', 'github', 'twitter', 'facebook'] as const)('opens %s without prompting for MFA setup', async provider => {
     const auth = await import('./web3auth');
     await auth.loginWithSocial(provider);
-    expect(sdk.connectTo).toHaveBeenCalledWith('auth', { authConnection: provider });
+    expect(sdk.connectTo).toHaveBeenCalledWith('auth', { authConnection: provider, mfaLevel: 'none' });
     expect(await auth.getProvider()).toBe(sdk.connection.ethereumProvider);
   });
 
