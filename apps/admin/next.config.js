@@ -4,6 +4,7 @@ const nextConfig = {
   transpilePackages: ['@agentic-trust/core', '@agentic-trust/agentic-trust-sdk', '@agentic-trust/8004-sdk'],
   async rewrites() {
     return [
+      { source: '/.well-known/search', destination: 'https://agentic-trust-site-search.richardpedersen3.workers.dev/.well-known/search' },
       // OWLAPI/Protégé dereferences `.../ontology/X#` as `.../ontology/X` (fragment not sent over HTTP).
       // Serve the actual ontology files from their IRI paths.
       {

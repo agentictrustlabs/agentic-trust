@@ -1,0 +1,9 @@
+# Agentic Trust
+
+> A public reference for agent identity, delegated authority, discovery and evidence.
+
+- [Search the site](https://www.agentictrust.io/.well-known/search?q=delegation): Supply a question in the q parameter to retrieve source passages.
+- [Ontology guide](https://www.agentictrust.io/ontology.md): Markdown with the UML relationships, references and a SPARQL example.
+- [Illustrated ontology](https://www.agentictrust.io/ontology): Class diagrams and links to the Explorer's RDF vocabularies.
+- [Principles](https://www.agentictrust.io/principles): The agent trust stack.
+- [Public sitemap](https://www.agentictrust.io/sitemap.xml)

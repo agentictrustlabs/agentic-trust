@@ -1,0 +1,540 @@
+[
+  {
+    "id": "provenance",
+    "group": "Foundations",
+    "title": "PROV-O and accountability",
+    "question": "Who did the work, what did they use, and what did they produce?",
+    "paragraphs": [
+      "PROV-O supplies three starting points. An Agent can bear responsibility, an Activity unfolds over time, and an Entity can be an input or a result. Agentic Trust specializes those terms so a reader can follow a particular act of attestation from its author and input to the record it produced.",
+      "Consider a publishing service that checks a catalog entry. The assertion is the statement being checked. The attestation act is the check itself. The resulting signed attestation can travel with the catalog and still identify its issuer. Two reviewers can evaluate the same assertion and leave different records."
+    ],
+    "edges": [
+      [
+        "Agent",
+        "is-a",
+        "prov:Agent"
+      ],
+      [
+        "Activity",
+        "is-a",
+        "prov:Activity"
+      ],
+      [
+        "AttestationAct",
+        "is-a",
+        "prov:Activity"
+      ],
+      [
+        "Activity",
+        "performedBy",
+        "Agent"
+      ],
+      [
+        "AttestationAct",
+        "usedAssertion",
+        "Assertion"
+      ],
+      [
+        "AttestationAct",
+        "generatedAssertionRecord",
+        "Attestation"
+      ],
+      [
+        "AttestationAct",
+        "prov:wasAssociatedWith",
+        "Agent"
+      ]
+    ]
+  },
+  {
+    "id": "plans",
+    "group": "Foundations",
+    "title": "P-Plan, steps and execution traces",
+    "question": "Did this run follow the intended plan?",
+    "paragraphs": [
+      "P-Plan describes work before it happens. A coordination plan can address the intent to publish a catalog, with review and publication as separate steps. A dependency between steps describes the intended order. The plan can be reused for the next edition.",
+      "An execution trace uses EP-Plan’s bundle pattern to collect evidence from one run. The trace identifies the plan that was followed and the outcome achieved. A planned review can exist long before any reviewer acts. To find out which checks actually ran, follow the execution evidence."
+    ],
+    "edges": [
+      [
+        "CoordinationPlan",
+        "is-a",
+        "p-plan:Plan"
+      ],
+      [
+        "PlanStep",
+        "is-a",
+        "p-plan:Step"
+      ],
+      [
+        "PlanStep",
+        "p-plan:isStepOfPlan",
+        "CoordinationPlan"
+      ],
+      [
+        "CoordinationPlan",
+        "addressesIntent",
+        "Intent"
+      ],
+      [
+        "ExecutionTrace",
+        "tracesPlan",
+        "CoordinationPlan"
+      ],
+      [
+        "ExecutionTrace",
+        "is-a",
+        "ep-plan:ExecutionTraceBundle"
+      ],
+      [
+        "ExecutionTrace",
+        "achieves",
+        "Outcome"
+      ]
+    ]
+  },
+  {
+    "id": "situations",
+    "group": "Foundations",
+    "title": "DOLCE+DnS and situations",
+    "question": "Under what description did a claim hold?",
+    "paragraphs": [
+      "DOLCE+DnS Ultralite (DUL) supplies the distinction between a description and a situation. A description supplies the concepts or roles used to interpret an event. A situation captures the particular circumstances in which those concepts apply. Here DnS stands for Descriptions and Situations.",
+      "A publisher might require an independent reviewer. The review policy can be reused across releases. This edition’s review has particular participants, evidence and timing. A trust assertion can cite that situation so a reader can recover the circumstances behind the verdict."
+    ],
+    "edges": [
+      [
+        "Situation",
+        "is-a",
+        "dul:Situation"
+      ],
+      [
+        "SituationDescription",
+        "is-a",
+        "dul:Description"
+      ],
+      [
+        "Situation",
+        "hasSituationDescription",
+        "SituationDescription"
+      ],
+      [
+        "TrustAssertion",
+        "recordsSituation",
+        "Situation"
+      ],
+      [
+        "Situation",
+        "hasSituationParticipant",
+        "Agent"
+      ]
+    ]
+  },
+  {
+    "id": "identity",
+    "group": "Actors and discovery",
+    "title": "Agents, identities and deployments",
+    "question": "What persists when an endpoint or registry entry changes?",
+    "paragraphs": [
+      "An Agent is the accountable actor. A person, an organization or a software agent can act in that capacity. An AgentIdentity records how one registry represents the actor. Identifiers such as a DID or registry identifier give a client a reference to resolve. A second registry can describe the same actor differently.",
+      "An AgentDeployment is a running implementation. If the publisher moves its service, clients may need a new endpoint while earlier attestations still refer to the same actor. An AgentArchetype is a reusable design for an agent. Its instances can act and sign on their own behalf or under delegated authority."
+    ],
+    "edges": [
+      [
+        "AgentDeployment",
+        "deploymentOf",
+        "Agent"
+      ],
+      [
+        "Agent",
+        "instantiatesArchetype",
+        "AgentArchetype"
+      ],
+      [
+        "Agent",
+        "hasIdentity",
+        "AgentIdentity"
+      ],
+      [
+        "AgentIdentity",
+        "identityRegistry",
+        "AgentRegistry"
+      ],
+      [
+        "AgentIdentity",
+        "hasIdentifier",
+        "Identifier"
+      ]
+    ]
+  },
+  {
+    "id": "registry",
+    "group": "Actors and discovery",
+    "title": "Registries, descriptors and endpoints",
+    "question": "How does a client get from a registry entry to a callable service?",
+    "paragraphs": [
+      "A registry entry records who registered an identity and which signed card the entry points to. A resolver can normalize a card and other inputs into a descriptor for search. Endpoint and protocol records tell a client where a service is reachable and whether it speaks A2A, MCP or another protocol.",
+      "A client finding the publisher in an ERC-8004 registry can follow its registration metadata and examine the advertised capabilities. A resolver may have seen an old endpoint. A dated observation of reachability lets the client decide whether to probe again before sending a request."
+    ],
+    "edges": [
+      [
+        "RegistryEntry",
+        "entryFor",
+        "AgentIdentity"
+      ],
+      [
+        "RegistryEntry",
+        "entryCard",
+        "SignedAgentCard"
+      ],
+      [
+        "RegistryEntry",
+        "registeredBy",
+        "Agent"
+      ],
+      [
+        "Agent",
+        "hasServiceEndpoint",
+        "ServiceEndpoint"
+      ],
+      [
+        "ServiceEndpoint",
+        "hasProtocol",
+        "Protocol"
+      ]
+    ]
+  },
+  {
+    "id": "capabilities",
+    "group": "Actors and discovery",
+    "title": "Skills, capabilities and knowledge domains",
+    "question": "What does an agent claim it can do?",
+    "paragraphs": [
+      "A capability names an ability such as validating a catalog entry. A skill packages guidance for realizing that ability. Several skills can realize one capability, and a skill can be scoped to a domain with its own vocabulary. A descriptor surfaces these skills where other agents can find them.",
+      "For example, a publisher might expose separate skills for validating schema and reviewing attribution. Both help assess an entry, but they take different inputs and produce different evidence. A caller still needs permission to change the catalog after a skill reports success."
+    ],
+    "edges": [
+      [
+        "Descriptor",
+        "hasSkillAffordance",
+        "Skill"
+      ],
+      [
+        "Skill",
+        "realizes",
+        "Capability"
+      ],
+      [
+        "Agent",
+        "hasCapability",
+        "Capability"
+      ],
+      [
+        "Skill",
+        "appliesTo",
+        "Domain"
+      ],
+      [
+        "Domain",
+        "hasVocabulary",
+        "CategoryScheme"
+      ]
+    ]
+  },
+  {
+    "id": "roles",
+    "group": "Actors and discovery",
+    "title": "Relationships and qualified roles",
+    "question": "Which role did each participant play?",
+    "paragraphs": [
+      "A relationship can persist across several activities. Qualified participation describes a particular role within that relationship. The same organization might publish one collection and independently review another. Preserving the context makes those two responsibilities distinguishable.",
+      "A membership record can also name the host organization, status and evidence for the association. When a reviewer leaves a publishing group, later decisions can use the changed membership while the provenance of the earlier review remains intelligible."
+    ],
+    "edges": [
+      [
+        "Relationship",
+        "is-a",
+        "Association"
+      ],
+      [
+        "Relationship",
+        "hasParticipant",
+        "Agent"
+      ],
+      [
+        "Relationship",
+        "qualifiedParticipation",
+        "QualifiedParticipation"
+      ],
+      [
+        "QualifiedParticipation",
+        "participationRole",
+        "AgentRole"
+      ],
+      [
+        "Association",
+        "sourceAttestation",
+        "Attestation"
+      ]
+    ]
+  },
+  {
+    "id": "delegation",
+    "group": "Authority and execution",
+    "title": "Delegation, permissions and caveats",
+    "question": "Who granted which action, and under what conditions?",
+    "paragraphs": [
+      "A delegation records a signed grant and its scope. The delegation situation describes the granting and receiving agents, the permitted operation and its caveats. A caveat can express a constraint such as a particular catalog, a maximum amount or an expiry. The enforcing service checks the applicable conditions at use time.",
+      "Suppose the publisher authorizes an agent to update one draft until Friday. A signed agent card can point back to that grant. On Saturday the card and the grant still help explain the chain of responsibility, while a fresh request to update the draft can be denied."
+    ],
+    "edges": [
+      [
+        "DelegationSituation",
+        "delegationDelegator",
+        "Agent"
+      ],
+      [
+        "DelegationSituation",
+        "delegationDelegate",
+        "Agent"
+      ],
+      [
+        "DelegationSituation",
+        "delegationGrantsPermission",
+        "DelegationPermission"
+      ],
+      [
+        "DelegationSituation",
+        "delegationHasCaveat",
+        "DelegationCaveat"
+      ],
+      [
+        "DelegationCaveat",
+        "caveatEnforcer",
+        "CaveatEnforcer"
+      ]
+    ]
+  },
+  {
+    "id": "coordination",
+    "group": "Authority and execution",
+    "title": "Intent, agreements and commitments",
+    "question": "How does a request become an obligation?",
+    "paragraphs": [
+      "An intent expresses a desired outcome. In a coordination exchange one party expresses a need and another offers a service. A match makes the pairing explicit. Agreement creates a commitment that later evidence can identify as fulfilled.",
+      "The publisher’s request for an independent review might match several offers. Choosing an offer fixes who owes the review and what the parties expect to receive. The review attestation can identify the commitment it fulfilled, which lets an auditor distinguish an unsolicited opinion from the contracted review."
+    ],
+    "edges": [
+      [
+        "IntentMatch",
+        "matchesNeed",
+        "Need"
+      ],
+      [
+        "IntentMatch",
+        "matchedOffering",
+        "Offering"
+      ],
+      [
+        "Agreement",
+        "formalizesMatch",
+        "IntentMatch"
+      ],
+      [
+        "Agreement",
+        "createsCommitment",
+        "Commitment"
+      ],
+      [
+        "Attestation",
+        "fulfillsCommitment",
+        "Commitment"
+      ]
+    ]
+  },
+  {
+    "id": "discovery",
+    "group": "Authority and execution",
+    "title": "Trust-aware agent discovery",
+    "question": "Why did this agent appear in the shortlist?",
+    "paragraphs": [
+      "A discovery query captures the question a caller asked. A selection policy expresses criteria such as a required verification or trust level. An AgentDiscovery activity records the query and policy it applied and produces an AgentCandidateSet. The shortlist is evidence about that search at that time.",
+      "A publisher looking for reviewers can explain why it considered a particular agent and rerun the query after new assessments arrive. The selected agent still needs the right mandate before it can make changes. A discovery result and an authorization decision answer different questions."
+    ],
+    "edges": [
+      [
+        "AgentDiscovery",
+        "answersQuery",
+        "DiscoveryQuery"
+      ],
+      [
+        "AgentDiscovery",
+        "appliedSelectionPolicy",
+        "SelectionPolicy"
+      ],
+      [
+        "AgentDiscovery",
+        "generatedAgentCandidateSet",
+        "AgentCandidateSet"
+      ],
+      [
+        "AgentCandidateSet",
+        "candidateAgent",
+        "Agent"
+      ]
+    ]
+  },
+  {
+    "id": "mandates",
+    "group": "Authority and execution",
+    "title": "Mandates, credentials and receipts",
+    "question": "What authorized this particular invocation?",
+    "paragraphs": [
+      "A mandate binds a standing delegation to one intent. An execution credential derives from the mandate and can be presented to a service. At invocation the service can check scope, expiry and revocation. A receipt can refer back to the mandate to show which authority the operation exercised.",
+      "Consider two catalog editions handled by the same publisher. A credential for updating the first edition should not let its holder alter the second. Following the mandate to its bound intent lets a verifier explain the difference even when the same agent submitted both requests."
+    ],
+    "edges": [
+      [
+        "SignedAgentCard",
+        "rootedInDelegation",
+        "Delegation"
+      ],
+      [
+        "Mandate",
+        "derivedFromDelegation",
+        "Delegation"
+      ],
+      [
+        "Mandate",
+        "boundToIntent",
+        "Intent"
+      ],
+      [
+        "ExecutionCredential",
+        "derivedFromMandate",
+        "Mandate"
+      ],
+      [
+        "Receipt",
+        "receiptForMandate",
+        "Mandate"
+      ]
+    ]
+  },
+  {
+    "id": "evidence",
+    "group": "Evidence and assurance",
+    "title": "Commitments, attestations and verification",
+    "question": "Can the reader check the evidence independently?",
+    "paragraphs": [
+      "A content commitment identifies the exact bytes of an artifact. A transparency log leaf records a published version. An attestation attributes a statement about a subject to its issuer. Together these records let a reader distinguish a changed skill package from a changed opinion about the same package.",
+      "Verification, reputation and delegation assertions can point to different situations. A check of a signature establishes something different from a customer’s report about service quality. Keeping the issuer, subject and underlying situation attached to each assertion helps later readers weigh the evidence themselves."
+    ],
+    "edges": [
+      [
+        "Skill",
+        "committedAs",
+        "ContentCommitment"
+      ],
+      [
+        "Skill",
+        "loggedAs",
+        "TransparencyLogLeaf"
+      ],
+      [
+        "Attestation",
+        "signedBy",
+        "Agent"
+      ],
+      [
+        "Attestation",
+        "attests",
+        "prov:Entity"
+      ],
+      [
+        "TrustAssertion",
+        "is-a",
+        "Attestation"
+      ]
+    ]
+  },
+  {
+    "id": "assessment",
+    "group": "Evidence and assurance",
+    "title": "Observations, assessments and trust scores",
+    "question": "What was measured, by whom, and when?",
+    "paragraphs": [
+      "An observation can report a first-party finding. An assessment evaluates a subject using a stated methodology. Its result can contain a datum for each dimension measured. A trust score aggregates findings into components, so two scores can disagree because they used different evidence or weighting.",
+      "If a reviewer’s endpoint goes offline, a later state manifestation can cite the new evidence and record the time it describes. Earlier observations remain available. A consumer can distinguish the most recent assessment from the one a publisher actually saw when it selected the reviewer."
+    ],
+    "edges": [
+      [
+        "Assessment",
+        "usesMethodology",
+        "AssessmentMethodology"
+      ],
+      [
+        "Assessment",
+        "assessmentTarget",
+        "prov:Entity"
+      ],
+      [
+        "AssessmentResult",
+        "hasDatum",
+        "AssessmentDatum"
+      ],
+      [
+        "TrustScore",
+        "is-a",
+        "AssessmentResult"
+      ],
+      [
+        "TrustScore",
+        "scoreComponent",
+        "TrustScoreComponent"
+      ],
+      [
+        "TrustScoreComponent",
+        "is-a",
+        "AssessmentDatum"
+      ]
+    ]
+  },
+  {
+    "id": "community",
+    "group": "Evidence and assurance",
+    "title": "Communities, classifications and places",
+    "question": "How can an agent put a service in its organizational and geographic context?",
+    "paragraphs": [
+      "A service offering identifies the service available and its operator. A membership or classification claim can identify the body and vocabulary that recognize a role. SKOS supplies controlled concepts that different catalogs can reference. GeoSPARQL supplies the vocabulary for features and geometries.",
+      "A regional publishing network can describe the operator of a review service and the area it serves. Recording a place separately from its geometries allows both a point and a boundary to describe the same location. Evidence for regional membership and the map used to find the region can then be updated independently."
+    ],
+    "edges": [
+      [
+        "ServiceOffering",
+        "offeringService",
+        "OfferedService"
+      ],
+      [
+        "OfferedService",
+        "operatedBy",
+        "Agent"
+      ],
+      [
+        "Agent",
+        "atLocation",
+        "Location"
+      ],
+      [
+        "Location",
+        "hasGeometry",
+        "Geometry"
+      ],
+      [
+        "Location",
+        "defaultGeometry",
+        "Geometry"
+      ]
+    ]
+  }
+]

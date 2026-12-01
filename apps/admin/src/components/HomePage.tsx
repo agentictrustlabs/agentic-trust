@@ -447,7 +447,7 @@ export function HomePage({
                   </Typography>
                   <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 980 }}>
                     ERC-4337 is the execution backbone. ENS + ERC-8004 provide identity, discovery, and trust. A Knowledge
-                    Base grounded in the Agentic Trust Ontology turns events and metadata into a queryable context graph and
+                    Base grounded in the <MuiLink href="/ontology">Agentic Trust Ontology</MuiLink> turns events and metadata into a queryable context graph and
                     memory layer.
                   </Typography>
 

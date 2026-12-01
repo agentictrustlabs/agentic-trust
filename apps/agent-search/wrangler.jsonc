@@ -1,0 +1,9 @@
+{
+  "name": "agentic-trust-site-search",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "ai_search": [{ "binding": "INDEX", "instance_name": "agentic-trust-public" }],
+  "ratelimits": [{ "name": "QUERIES", "namespace_id": "29017", "simple": { "limit": 120, "period": 60 } }],
+  "triggers": { "crons": ["17 5 * * *"] }
+}
