@@ -1,10 +1,40 @@
-import type { Web3Auth } from '@web3auth/modal';
+import type { Web3Auth, AuthLoginParams } from '@web3auth/modal';
 import {
   getChainRpcUrl,
   getSupportedChainIds,
   getWeb3AuthChainSettings,
   getWeb3AuthClientId,
 } from '@agentic-trust/core';
+
+type SocialProvider = 'google' | 'facebook' | 'twitter' | 'github';
+
+function dedicatedConnectionId(value?: string) {
+  const id = value?.trim();
+  // Web3Auth's built-in social connections all use this shared ID.
+  return id === 'web3auth' ? undefined : id;
+}
+
+const connectionIds: Partial<Record<AuthLoginParams['authConnection'], string>> = {
+  google: dedicatedConnectionId(process.env.NEXT_PUBLIC_WEB3AUTH_GOOGLE_CONNECTION_ID),
+  facebook: dedicatedConnectionId(process.env.NEXT_PUBLIC_WEB3AUTH_FACEBOOK_CONNECTION_ID),
+  custom: dedicatedConnectionId(process.env.NEXT_PUBLIC_WEB3AUTH_AUTH0_CONNECTION_ID),
+};
+
+function socialLoginParams(provider: SocialProvider): Partial<AuthLoginParams> {
+  const nativeId = connectionIds[provider];
+  if (nativeId) {
+    return { authConnection: provider, authConnectionId: nativeId, mfaLevel: 'none' };
+  }
+  if (!connectionIds.custom) {
+    throw new Error(`Agentic Trust sign-in with ${provider} is not configured.`);
+  }
+  return {
+    authConnection: 'custom',
+    authConnectionId: connectionIds.custom,
+    extraLoginOptions: { connection: provider === 'google' ? 'google-oauth2' : provider },
+    mfaLevel: 'none',
+  };
+}
 
 let initialization: Promise<Web3Auth> | undefined;
 
@@ -13,7 +43,11 @@ async function initialize(): Promise<Web3Auth> {
   const clientId = getWeb3AuthClientId();
   if (!clientId) throw new Error('Web3Auth client ID is not set');
 
-  const { Web3Auth, WEB3AUTH_NETWORK } = await import('@web3auth/modal');
+  const { Web3Auth } = await import('@web3auth/modal');
+  const network = process.env.NEXT_PUBLIC_WEB3AUTH_NETWORK?.trim();
+  if (network !== 'sapphire_devnet' && network !== 'sapphire_mainnet') {
+    throw new Error('Set NEXT_PUBLIC_WEB3AUTH_NETWORK to the Sapphire network of the wallet project.');
+  }
   const defaultChainId = Number(process.env.NEXT_PUBLIC_CHAIN_ID || '0xaa36a7');
   const defaultRpc = getChainRpcUrl(defaultChainId);
   const chains = getSupportedChainIds().map(id => {
@@ -33,14 +67,19 @@ async function initialize(): Promise<Web3Auth> {
 
   const sdk = new Web3Auth({
     clientId,
-    // Returning users' wallets belong to the original project's Sapphire network.
-    web3AuthNetwork: WEB3AUTH_NETWORK.SAPPHIRE_DEVNET,
+    web3AuthNetwork: network,
     chains,
     defaultChainId: getWeb3AuthChainSettings(defaultChainId).chainId,
     uiConfig: { uxMode: 'popup' },
     initialAuthenticationMode: 'connect-only',
   });
   await sdk.init();
+  // The SDK can restore a previous connector from this site's browser storage.
+  if (sdk.connected && sdk.primaryConnectorName === 'auth') {
+    const { authConnection, authConnectionId } = await sdk.getUserInfo();
+    const expectedId = authConnection && connectionIds[authConnection];
+    if (!expectedId || authConnectionId !== expectedId) await sdk.logout();
+  }
   return sdk;
 }
 
@@ -56,11 +95,11 @@ export async function initWeb3Auth(): Promise<void> {
   await getWeb3Auth();
 }
 
-export async function loginWithSocial(provider: 'google' | 'facebook' | 'twitter' | 'github'): Promise<void> {
+export async function loginWithSocial(provider: SocialProvider): Promise<void> {
+  const params = socialLoginParams(provider);
   const sdk = await getWeb3Auth();
   try {
-    // Skip enrollment during sign-in. Web3Auth still verifies previously enrolled wallets.
-    const connection = await sdk.connectTo('auth', { authConnection: provider, mfaLevel: 'none' });
+    const connection = await sdk.connectTo('auth', params);
     if (!connection?.ethereumProvider) throw new Error('Login cancelled');
   } catch (error) {
     if (error instanceof Error && /popup has been closed|closed by the user|user closed/i.test(error.message)) {
@@ -84,7 +123,10 @@ export async function logout(): Promise<void> {
 
 export async function getUserInfo() {
   const sdk = await getWeb3Auth();
-  return sdk.getUserInfo();
+  const info = await sdk.getUserInfo();
+  // The dedicated Auth0 connection uses sub, e.g. github|123 or google-oauth2|456.
+  const strategy = info.authConnection === 'custom' ? info.userId?.split('|', 1)[0] : info.authConnection;
+  return { ...info, socialAccountType: strategy === 'google-oauth2' ? 'google' : strategy };
 }
 
 export async function isConnected(): Promise<boolean> {

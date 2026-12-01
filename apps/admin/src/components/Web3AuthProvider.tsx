@@ -102,7 +102,7 @@ export function Web3AuthProvider({ children }: { children: ReactNode }) {
               firstName: userInfoData.firstName || userInfoData.given_name,
               lastName: userInfoData.lastName || userInfoData.family_name,
               socialAccountId: info.userId,
-              socialAccountType: info.authConnection,
+              socialAccountType: info.socialAccountType,
             }),
           });
           

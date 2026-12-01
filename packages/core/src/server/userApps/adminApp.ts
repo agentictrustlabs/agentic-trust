@@ -7,7 +7,7 @@
 
 import { ViemAccountProvider, type AccountProvider } from '@agentic-trust/8004-sdk';
 import type { Account, PublicClient, WalletClient, Chain } from 'viem';
-import { getChainById, getChainRpcUrl, DEFAULT_CHAIN_ID } from '../lib/chainConfig';
+import { getChainById, getChainRpcUrl, getSocialWalletCookieName, DEFAULT_CHAIN_ID } from '../lib/chainConfig';
 import { isUserAppEnabled, logUserAppInitFailure, logUserAppInitStart, logUserAppInitSuccess } from './userApp';
 
 // Admin app instance type
@@ -60,7 +60,7 @@ export async function getAdminApp(privateKey?: string, chainId: number = DEFAULT
       const nextHeaders = await import('next/headers').catch(() => null);
       if (nextHeaders && nextHeaders.cookies) {
         const cookieStore = await nextHeaders.cookies();
-        resolvedPrivateKey = cookieStore.get('admin_private_key')?.value;
+        resolvedPrivateKey = cookieStore.get(getSocialWalletCookieName())?.value;
       }
     
     } catch (error) {
