@@ -8,17 +8,17 @@ for (const { id, title, edges } of topics) {
   const nodes = new Set(edges.flatMap(([from, , to]) => [from, to]));
   const rows = [
     'digraph Ontology {',
-    'graph [bgcolor="transparent", rankdir=TB, nodesep=0.32, ranksep=0.44, pad=0.10];',
-    'node [shape=plain, fontname="Arial", fontsize=15];',
-    'edge [fontname="Arial", fontsize=12, fontcolor="#34475c", color="#637a8d", arrowsize=0.8, penwidth=1.3];',
+    'graph [bgcolor="transparent", rankdir=TB, nodesep=0.44, ranksep=0.55, pad=0.10];',
+    'node [shape=plain, fontname="Arial, sans-serif", fontsize=15];',
+    'edge [fontname="Arial, sans-serif", fontsize=12, fontcolor="#34475c", color="#637a8d", arrowsize=0.8, penwidth=1.3];',
   ];
   for (const name of nodes) {
     const [prefix, local] = name.includes(':') ? name.split(':') : ['at', name];
     const color = prefix === 'at' ? '#294961' : '#00726b';
-    rows.push(`${quote(name)} [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="${color}" BGCOLOR="#ffffff"><TR><TD BGCOLOR="${color}"><FONT POINT-SIZE="10" COLOR="white">${prefix} · class</FONT></TD></TR><TR><TD><B>${local}</B></TD></TR></TABLE>>];`);
+    rows.push(`${quote(name)} [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="10" COLOR="${color}" BGCOLOR="#ffffff"><TR><TD BGCOLOR="${color}"><FONT POINT-SIZE="10" COLOR="white">${prefix} · class</FONT></TD></TR><TR><TD><B>${local}</B></TD></TR></TABLE>>];`);
   }
   for (const [from, relation, to] of edges) {
-    const style = relation === 'is-a' ? 'arrowhead=empty' : `arrowhead=vee, label=${quote(relation)}`;
+    const style = relation === 'is-a' ? 'arrowhead=empty' : `arrowhead=vee, label=${quote(`  ${relation}  `)}`;
     rows.push(`${quote(from)} -> ${quote(to)} [${style}];`);
   }
   rows.push('}');

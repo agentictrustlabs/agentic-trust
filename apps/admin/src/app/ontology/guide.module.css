@@ -36,5 +36,5 @@
 .references { list-style:none; padding:0; margin:1rem 0; }
 .references li { padding:10px 0; border-bottom:1px solid #dde3e5; }
 .references li p { margin:2px 0; color:#445467; }
-@media(max-width:760px) { .columns { display:block; } .contents { position:static; max-height:none; margin-bottom:2.4rem; columns:2; column-gap:24px; } .contents > div { break-inside:avoid; } .canvas { padding:10px; } .canvas img { min-width:min(510px, max(100%, 360px)); } }
+@media(max-width:760px) { .columns { display:block; } .contents { position:static; max-height:none; margin-bottom:2.4rem; columns:2; column-gap:24px; } .contents > div { break-inside:avoid; } .canvas { padding:10px; } .canvas img { max-width:none; } }
 @media(max-width:440px) { .contents { columns:1; } }

@@ -45,3 +45,6 @@ a {
   color: inherit;
 }
 
+@keyframes header-spin {
+  to { transform: rotate(360deg); }
+}

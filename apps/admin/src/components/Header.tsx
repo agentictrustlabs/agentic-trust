@@ -124,7 +124,6 @@ export function Header({
   }, [displayAddress, graphiqlFallback]);
 
   return (
-    <>
     <header
       style={{
         padding: isMobile ? '0.75rem 0.75rem 1rem' : '0.9rem 2rem 1.3rem',
@@ -256,7 +255,7 @@ export function Header({
                         border: '2px solid currentColor',
                         borderTop: '2px solid transparent',
                         borderRadius: '50%',
-                        animation: 'spin 1s linear infinite',
+                        animation: 'header-spin 1s linear infinite',
                       }}
                     />
                   )}
@@ -604,13 +603,6 @@ export function Header({
         </div>
       </div>
     </header>
-    <style>{`
-      @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-      }
-    `}    </style>
-    </>
   );
 }
 
