@@ -612,6 +612,12 @@ export function getWeb3AuthClientId(): string {
   return process.env.NEXT_PUBLIC_WEB3AUTH_CLIENT_ID || '';
 }
 
+/** Scope the social signing session to the wallet project owning the key. */
+export function getSocialWalletCookieName(): string {
+  const clientId = getWeb3AuthClientId();
+  return clientId ? `admin_private_key_${encodeURIComponent(clientId)}` : 'admin_private_key';
+}
+
 /**
  * Get Web3Auth network (accessible from both server and client)
  * In production, defaults to mainnet to avoid Web3Auth warning.

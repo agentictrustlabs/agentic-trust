@@ -260,6 +260,7 @@ export {
   getEnsOrgAddress,
   getEnsPrivateKey,
   getWeb3AuthClientId,
+  getSocialWalletCookieName,
   getWeb3AuthNetwork,
   getChainDisplayMetadata,
   getWeb3AuthChainSettings,

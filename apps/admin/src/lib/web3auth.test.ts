@@ -7,6 +7,8 @@ const { sdk, createSdk } = vi.hoisted(() => {
     switchChain: vi.fn(),
     logout: vi.fn(),
     connected: true,
+    primaryConnectorName: 'auth',
+    getUserInfo: vi.fn(),
     connection: { connectorName: 'auth', ethereumProvider: { request: vi.fn() } },
   };
   return { sdk, createSdk: vi.fn(() => sdk) };
@@ -32,6 +34,11 @@ describe('Web3Auth sign-in', () => {
     vi.resetModules();
     vi.stubGlobal('window', {});
     vi.stubEnv('NEXT_PUBLIC_CHAIN_ID', '11155111');
+    vi.stubEnv('NEXT_PUBLIC_WEB3AUTH_NETWORK', 'sapphire_devnet');
+    vi.stubEnv('NEXT_PUBLIC_WEB3AUTH_AUTH0_CONNECTION_ID', 'agentic-trust-auth0');
+    vi.stubEnv('NEXT_PUBLIC_WEB3AUTH_GOOGLE_CONNECTION_ID', '');
+    vi.stubEnv('NEXT_PUBLIC_WEB3AUTH_FACEBOOK_CONNECTION_ID', '');
+    sdk.getUserInfo.mockResolvedValue({ authConnection: 'custom', authConnectionId: 'agentic-trust-auth0', userId: 'github|123' });
     sdk.connectTo.mockResolvedValue(sdk.connection);
   });
   afterEach(() => {
@@ -57,8 +64,51 @@ describe('Web3Auth sign-in', () => {
   it.each(['google', 'github', 'twitter', 'facebook'] as const)('opens %s without prompting for MFA setup', async provider => {
     const auth = await import('./web3auth');
     await auth.loginWithSocial(provider);
-    expect(sdk.connectTo).toHaveBeenCalledWith('auth', { authConnection: provider, mfaLevel: 'none' });
+    expect(sdk.connectTo).toHaveBeenCalledWith('auth', {
+      authConnection: 'custom', authConnectionId: 'agentic-trust-auth0',
+      extraLoginOptions: { connection: provider === 'google' ? 'google-oauth2' : provider }, mfaLevel: 'none',
+    });
     expect(await auth.getProvider()).toBe(sdk.connection.ethereumProvider);
+  });
+
+  it.each(['google', 'facebook'] as const)('uses an explicitly configured native %s connection', async provider => {
+    vi.stubEnv(`NEXT_PUBLIC_WEB3AUTH_${provider.toUpperCase()}_CONNECTION_ID`, 'dedicated-social');
+    const auth = await import('./web3auth');
+    await auth.loginWithSocial(provider);
+    expect(sdk.connectTo).toHaveBeenCalledWith('auth', {
+      authConnection: provider, authConnectionId: 'dedicated-social', mfaLevel: 'none',
+    });
+  });
+
+  it('rejects unconfigured social sign-in without selecting a shared connection', async () => {
+    vi.stubEnv('NEXT_PUBLIC_WEB3AUTH_AUTH0_CONNECTION_ID', '');
+    const auth = await import('./web3auth');
+    await expect(auth.loginWithSocial('github')).rejects.toThrow('not configured');
+    expect(sdk.connectTo).not.toHaveBeenCalled();
+  });
+
+  it('rejects the shared connection ID copied from the dashboard', async () => {
+    vi.stubEnv('NEXT_PUBLIC_WEB3AUTH_GOOGLE_CONNECTION_ID', 'web3auth');
+    vi.stubEnv('NEXT_PUBLIC_WEB3AUTH_AUTH0_CONNECTION_ID', '');
+    const auth = await import('./web3auth');
+    await expect(auth.loginWithSocial('google')).rejects.toThrow('not configured');
+    expect(sdk.connectTo).not.toHaveBeenCalled();
+  });
+
+  it('discards a restored wallet from the previous social connection', async () => {
+    sdk.getUserInfo.mockResolvedValue({ authConnection: 'google', authConnectionId: 'previous-google' });
+    const auth = await import('./web3auth');
+    await auth.initWeb3Auth();
+    expect(sdk.logout).toHaveBeenCalledOnce();
+  });
+
+  it('restores the dedicated connection on the selected project network', async () => {
+    vi.stubEnv('NEXT_PUBLIC_WEB3AUTH_NETWORK', 'sapphire_mainnet');
+    const auth = await import('./web3auth');
+    await auth.initWeb3Auth();
+    expect(createSdk).toHaveBeenCalledWith(expect.objectContaining({ web3AuthNetwork: 'sapphire_mainnet' }));
+    expect(sdk.logout).not.toHaveBeenCalled();
+    expect((await auth.getUserInfo()).socialAccountType).toBe('github');
   });
 
   it('handles a closed popup and allows another login', async () => {
