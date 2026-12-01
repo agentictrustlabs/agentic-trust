@@ -7,8 +7,8 @@
 
 import { AIAgentENSClient, AIAgentL2ENSDurenClient } from '@agentic-trust/agentic-trust-sdk';
 import { ViemAccountProvider, type AccountProvider } from '@agentic-trust/8004-sdk';
-import { sepolia, baseSepolia, optimismSepolia, linea, lineaSepolia, getEnsOrgName } from '../lib/chainConfig';
-import { createPublicClient, createWalletClient, http } from 'viem';
+import { sepolia, getEnsOrgName } from '../lib/chainConfig';
+import { createPublicClient, createWalletClient, http, isAddress, isAddressEqual, labelhash, namehash, parseAbi, zeroAddress, type Address } from 'viem';
 import { getAdminApp } from '../userApps/adminApp';
 import { getClientApp } from '../userApps/clientApp';
 import { getProviderApp } from '../userApps/providerApp';
@@ -17,7 +17,6 @@ import { createBundlerClient } from 'viem/account-abstraction';
 import { createPimlicoClient } from 'permissionless/clients/pimlico';
 import { privateKeyToAccount } from 'viem/accounts';
 import { getChainEnvVar, requireChainEnvVar, getEnsOrgAddress, getEnsPrivateKey, getChainById } from '../lib/chainConfig';
-import { toMetaMaskSmartAccount, Implementation } from '@metamask/smart-accounts-kit';
 import { DomainClient } from './domainClient';
 import { resolveDomainUserApps, resolveENSAccountProvider, type DomainUserApps } from './domainAccountProviders';
 
@@ -87,19 +86,7 @@ class ENSDomainClient extends DomainClient<AIAgentENSClient, number> {
       userApps
     );
 
-    // Select chain object
-    const chain =
-      targetChainId === 11155111
-        ? sepolia
-        : targetChainId === 84532
-        ? baseSepolia
-        : targetChainId === 11155420
-        ? optimismSepolia
-        : targetChainId === 59144
-        ? linea
-        : targetChainId === 59141
-        ? lineaSepolia
-        : sepolia;
+    const chain = getChainById(targetChainId);
 
     // Choose L1 vs L2 ENS client implementation
     const isL2 = targetChainId === 84532 || targetChainId === 11155420 || targetChainId === 59144 || targetChainId === 59141;
@@ -553,89 +540,52 @@ export interface PrepareL2AgentNameInfoResult {
 }
 
 export async function addAgentNameToL1Org(params: AddAgentToOrgL1Params): Promise<string> {
-  const { agentAddress, orgName, agentName, agentUrl } = params;
-  console.log("addAgentNameToL1Org: ", agentAddress, orgName, agentName, agentUrl);
-
-  if (!agentName || !orgName || !agentAddress) {
-    throw new Error('agentName, orgName, and agentAddress are required to add an agent name to an org');
+  const chainId = params.chainId ?? 11155111;
+  if (chainId !== 1 && chainId !== 11155111) throw new Error('An Ethereum L1 chain is required.');
+  const chain = getChainById(chainId);
+  const parent = params.orgName.trim().toLowerCase().replace(/\.eth$/, '') + '.eth';
+  const label = params.agentName.trim().toLowerCase().replace(/\s+/g, '-');
+  if (!label || parent === '.eth' || !isAddress(params.agentAddress) || isAddressEqual(params.agentAddress, zeroAddress)) {
+    throw new Error('A parent name, agent label and smart account address are required.');
   }
-
-  console.log("ensClient get ens for chain: ", params.chainId);
-  const targetChainId = params.chainId || 11155111;
-  const ensClient = await getENSClient(targetChainId);
-
-  const agentNameLabel = agentName.toLowerCase().replace(/\s+/g, '-');
-  const orgNameClean = orgName.toLowerCase().replace(/\.eth$/, '');
-  const orgAddress = getEnsOrgAddress(targetChainId);
-                  // optional TTL (defaults to 0)
-
-  console.log('********************* prepareAddAgentNameToOrgCalls: orgName: ', orgName, agentName, agentAddress, agentUrl);
-  const { calls: orgCalls } = await ensClient.prepareAddAgentNameToOrgCalls({
-    agentAddress,
-    orgName: orgNameClean,
-    agentName: agentNameLabel,
-    agentUrl: agentUrl || '',
+  const org = getEnsOrgAddress(chainId);
+  const wrapper = requireChainEnvVar('AGENTIC_TRUST_ENS_IDENTITY_WRAPPER', chainId) as Address;
+  const rpc = createPublicClient({ chain, transport: http(requireChainEnvVar('AGENTIC_TRUST_RPC_URL', chainId)) });
+  const abi = parseAbi([
+    'function getData(uint256) view returns (address, uint32, uint64)',
+    'function canModifyName(bytes32,address) view returns (bool)',
+    'function registrar() view returns (address)',
+  ]);
+  const [owner] = await rpc.readContract({
+    address: wrapper, abi, functionName: 'getData', args: [BigInt(namehash(label + '.' + parent))],
   });
+  if (isAddressEqual(owner, params.agentAddress)) return 'success';
+  if (!isAddressEqual(owner, zeroAddress)) throw new Error('This ENS subname belongs to another account.');
 
-  if (ensClient.isL1()) {
-
-    // Optionally submit server-side if configured (no breaking change: still returns calls)
-    try {
-      const bundlerUrl = getChainEnvVar('AGENTIC_TRUST_BUNDLER_URL', params.chainId || 11155111);
-      const rpcUrl = getChainEnvVar('AGENTIC_TRUST_RPC_URL', params.chainId || 11155111);
-      let ensPrivKey: `0x${string}` | undefined;
-      try {
-        ensPrivKey = getEnsPrivateKey(targetChainId) as `0x${string}`;
-      } catch {
-        ensPrivKey = undefined;
+  const canModify = await rpc.readContract({
+    address: wrapper, abi, functionName: 'canModifyName', args: [namehash(parent), org],
+  });
+  if (!canModify) {
+    const labels = parent.split('.');
+    if (labels.length === 2) {
+      const registrar = await rpc.readContract({ address: wrapper, abi, functionName: 'registrar' });
+      const expiry = await rpc.readContract({
+        address: registrar,
+        abi: parseAbi(['function nameExpires(uint256) view returns (uint256)']),
+        functionName: 'nameExpires', args: [BigInt(labelhash(labels[0]!))],
+      });
+      if (expiry > 0n && expiry <= (await rpc.getBlock()).timestamp) {
+        const date = new Date(Number(expiry) * 1000).toISOString().slice(0, 10);
+        throw new Error(`The parent ENS name ${parent} expired on ${date} on ${chain.name}. Renew the parent before registering a subname.`);
       }
-
-      if (ensPrivKey && bundlerUrl && rpcUrl) {
-
-        const publicClient = createPublicClient({ chain: sepolia, transport: http(rpcUrl) });
-        const orgEOA = privateKeyToAccount(ensPrivKey);
-        const walletClient = createWalletClient({
-          account: orgEOA,
-          chain: sepolia,
-          transport: http(rpcUrl),
-        });
-
-
-
-        const orgAccountClient = await toMetaMaskSmartAccount({
-          address: orgAddress as `0x${string}`,
-          client: publicClient,
-          implementation: Implementation.Hybrid,
-          signer: { walletClient: walletClient as any },
-        } as any);
-
-        const pimlicoClient = createPimlicoClient({ transport: http(bundlerUrl) } as any);
-    
-        const bundlerClient = createBundlerClient({
-          transport: http(bundlerUrl),
-          paymaster: true as any,
-          chain: sepolia as any,
-          paymasterContext: { mode: 'SPONSORED' },
-        } as any);
-
-        const { fast: fee } = await (pimlicoClient as any).getUserOperationGasPrice();
-    
-        const userOpHash = await (bundlerClient as any).sendUserOperation({
-          account: orgAccountClient,
-          calls: orgCalls,
-          ...fee,
-        });
-        await (bundlerClient as any).waitForUserOperationReceipt({ hash: userOpHash });
-      }
-    } catch (error) {
-      // If server-side submission fails, just return prepared calls
-      console.error('Error adding agent name to org:', error);
-      throw new Error(`Failed to add agent name to org: ${error instanceof Error ? error.message : 'Unknown error'}`);
     }
+    throw new Error(`The configured organization account cannot create subnames under ${parent} on ${chain.name}.`);
   }
-  
 
-  return "success";
+  const { addToL1OrgPK } = await import('../lib/names');
+  const { receipt } = await addToL1OrgPK({ ...params, orgName: parent, agentName: label, chainId });
+  if (!receipt?.success) throw new Error(`ENS subname registration reverted on ${chain.name}.`);
+  return 'success';
 }
 
 

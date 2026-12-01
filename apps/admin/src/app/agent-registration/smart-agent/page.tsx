@@ -2,18 +2,19 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import type { Address } from 'viem';
-import { getAddress } from 'viem';
+import type { Address, Chain } from 'viem';
+import { createPublicClient, getAddress, http, isAddressEqual } from 'viem';
 import { mainnet, sepolia, baseSepolia, optimismSepolia, linea, lineaSepolia } from 'viem/chains';
 
 import { Header } from '@/components/Header';
 import { useAuth } from '@/components/AuthProvider';
 import { useWallet } from '@/components/WalletProvider';
 import { grayscalePalette as palette } from '@/styles/palette';
-import { getClientBundlerUrl } from '@/lib/clientChainEnv';
+import { getClientBundlerUrl, getClientRpcUrl } from '@/lib/clientChainEnv';
 
 import {
   getCounterfactualSmartAccountAddressByAgentName,
+  getCounterfactualAccountClientByAgentName,
   getDeployedAccountClientByAgentName,
   sendSponsoredUserOperation,
   waitForUserOperationReceipt,
@@ -33,7 +34,7 @@ const SUPPORTED_CHAINS = [
   { id: 59141, label: 'Linea Sepolia' },
 ] as const;
 
-const CHAIN_BY_ID: Record<number, any> = {
+const CHAIN_BY_ID: Record<number, Chain> = {
   1: mainnet,
   11155111: sepolia,
   84532: baseSepolia,
@@ -104,6 +105,18 @@ function normalizeEnsAgentLabel(params: { agentName: string; orgName: string | n
     .replace(/\s+/g, '-');
 }
 
+type RegistrationCall = { to: Address; data: `0x${string}`; value?: bigint };
+
+function registrationCalls(calls: unknown): RegistrationCall[] {
+  if (!Array.isArray(calls)) throw new Error('Missing ENS registration calls.');
+  return calls.map(call => {
+    if (typeof call?.data !== 'string' || !/^0x(?:[a-f0-9]{2})+$/i.test(call.data)) {
+      throw new Error('Invalid ENS registration call data.');
+    }
+    return { to: getAddress(call.to), data: call.data as `0x${string}`, value: BigInt(call.value ?? 0) };
+  });
+}
+
 export default function SmartAgentRegistrationPage() {
   const router = useRouter();
   const { isConnected, privateKeyMode, loading, walletAddress, openLoginModal, handleDisconnect } = useAuth();
@@ -131,15 +144,21 @@ export default function SmartAgentRegistrationPage() {
     [selectedChainId],
   );
 
+  const publicClient = useMemo(() => createPublicClient({
+    chain, transport: http(getClientRpcUrl(selectedChainId) || chain.rpcUrls.default.http[0]),
+  }), [chain, selectedChainId]);
   const canSign = Boolean(isConnected && walletAddress && eip1193Provider && !privateKeyMode);
 
   const [ensOrgName, setEnsOrgName] = useState<string | null>(null);
   const [ensChecking, setEnsChecking] = useState(false);
   const [ensAvailable, setEnsAvailable] = useState<boolean | null>(null);
-  const [ensExisting, setEnsExisting] = useState<{ image: string | null; url: string | null; description: string | null } | null>(null);
+  const [ensExisting, setEnsExisting] = useState<{ account: string | null; image: string | null; url: string | null; description: string | null } | null>(null);
 
   const [aaComputing, setAaComputing] = useState(false);
   const [aaAddress, setAaAddress] = useState<string | null>(null);
+
+  const canResumeName = Boolean(isL1ChainId(selectedChainId) && aaAddress && ensExisting?.account?.toLowerCase() === aaAddress.toLowerCase());
+  const canRegisterName = ensAvailable === true || canResumeName;
 
   const [registering, setRegistering] = useState(false);
   const [registrationCompleteOpen, setRegistrationCompleteOpen] = useState(false);
@@ -244,10 +263,12 @@ export default function SmartAgentRegistrationPage() {
           return;
         }
         const data = await response.json().catch(() => ({} as any));
-        const available = data?.nameInfo?.available === true;
+        if (cancelled) return;
+        const available = typeof data?.nameInfo?.available === 'boolean' ? data.nameInfo.available : null;
         setEnsAvailable(available);
         if (!available && data?.nameInfo) {
           setEnsExisting({
+            account: data.nameInfo.account || null,
             image: data.nameInfo.image || null,
             url: data.nameInfo.url || null,
             description: data.nameInfo.description || null,
@@ -275,12 +296,14 @@ export default function SmartAgentRegistrationPage() {
     }
     let cancelled = false;
     setAaComputing(true);
+    setAaAddress(null);
+    setForm(prev => ({ ...prev, agentAccount: '' }));
     (async () => {
       try {
         const eoa = getAddress(walletAddress) as Address;
         const computed = await getCounterfactualSmartAccountAddressByAgentName(name, eoa, {
           ethereumProvider: eip1193Provider as any,
-          chain,
+          chain, publicClient,
         });
         if (cancelled) return;
         setAaAddress(computed);
@@ -297,14 +320,14 @@ export default function SmartAgentRegistrationPage() {
     return () => {
       cancelled = true;
     };
-  }, [form.agentName, walletAddress, eip1193Provider, chain]);
+  }, [form.agentName, walletAddress, eip1193Provider, chain, publicClient]);
 
   const canProceed = useMemo(() => {
     switch (createStep) {
       case 0: {
         if (!form.agentName.trim()) return { ok: false, message: 'Agent name is required.' };
         if (!ensOrgName) return { ok: false, message: 'ENS org name is not configured for this chain.' };
-        if (ensAvailable !== true) return { ok: false, message: 'ENS name must be available.' };
+        if (!canRegisterName) return { ok: false, message: 'ENS name must be available.' };
         if (!form.agentAccount.trim().startsWith('0x')) return { ok: false, message: 'Smart account address is not ready yet.' };
         return { ok: true };
       }
@@ -337,7 +360,7 @@ export default function SmartAgentRegistrationPage() {
     if (!eip1193Provider) {
       throw new Error('Missing wallet provider (EIP-1193).');
     }
-    if (!ensFullNamePreview || ensAvailable !== true || !ensOrgName) {
+    if (!ensFullNamePreview || !canRegisterName || !ensOrgName) {
       throw new Error('ENS name must be available.');
     }
     if (!form.agentName.trim()) {
@@ -354,12 +377,17 @@ export default function SmartAgentRegistrationPage() {
       await ensureEip1193Chain(eip1193Provider, selectedChainId);
 
       const eoa = getAddress(walletAddress) as Address;
-      // Ensure deployed smart account exists (deploy via bundler if needed).
-      const accountClient = await getDeployedAccountClientByAgentName(bundlerUrl, form.agentName.trim(), eoa, {
-        ethereumProvider: eip1193Provider,
-        chain,
-      });
-      const aaAddr = getAddress(String(accountClient?.address || '')) as Address;
+      // On L1, include deployment in the first agent operation after the parent assigns the name.
+      const accountOptions = { ethereumProvider: eip1193Provider, chain, publicClient };
+      const l1 = isL1ChainId(selectedChainId);
+      const accountClient = l1
+        ? await getCounterfactualAccountClientByAgentName(form.agentName.trim(), eoa, accountOptions)
+        : await getDeployedAccountClientByAgentName(bundlerUrl, form.agentName.trim(), eoa, accountOptions);
+      const aaAddr = getAddress(accountClient.address);
+      if (!form.agentAccount || !isAddressEqual(aaAddr, getAddress(form.agentAccount))) {
+        throw new Error('The smart account changed. Review the agent name and wallet before registering.');
+      }
+      const l1Calls: RegistrationCall[] = [];
 
       const agentLabel = form.agentName.trim();
       const baseUrl = String(form.agentUrl || '').trim();
@@ -368,9 +396,9 @@ export default function SmartAgentRegistrationPage() {
       const resolvedMcpUrl = String(serviceForm.mcpUrl || '').trim();
 
       // ENS on-chain registration (same endpoints/shape as 8004 flow).
-      if (isL1ChainId(selectedChainId)) {
+      if (l1) {
         setSuccess(`Creating ENS subdomain for agent: ${agentLabel}`);
-        await fetch('/api/names/add-to-l1-org', {
+        const addRes = await fetch('/api/names/add-to-l1-org', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
@@ -381,6 +409,9 @@ export default function SmartAgentRegistrationPage() {
             chainId: selectedChainId,
           }),
         });
+
+        const addJson = await addRes.json().catch(() => null);
+        if (!addRes.ok || !addJson?.success) throw new Error(addJson?.message || addJson?.error || 'ENS subname registration failed.');
 
         setSuccess('Preparing ENS metadata update...');
         const infoRes = await fetch('/api/names/set-l1-name-info', {
@@ -396,36 +427,8 @@ export default function SmartAgentRegistrationPage() {
           }),
         });
         const infoJson = (await infoRes.json().catch(() => null)) as any;
-        const serverUserOpHash = typeof infoJson?.userOpHash === 'string' ? infoJson.userOpHash : null;
-        if (!serverUserOpHash) {
-          const infoCallsRaw = Array.isArray(infoJson?.calls) ? (infoJson.calls as any[]) : [];
-          const calls = infoCallsRaw
-            .map((c) => {
-              const to = typeof c?.to === 'string' ? (c.to as `0x${string}`) : null;
-              const data = typeof c?.data === 'string' ? (c.data as `0x${string}`) : null;
-              if (!to || !data) return null;
-              let value: bigint | undefined = undefined;
-              if (c?.value !== null && c?.value !== undefined) {
-                try {
-                  value = BigInt(c.value);
-                } catch {
-                  value = undefined;
-                }
-              }
-              return { to, data, value };
-            })
-            .filter(Boolean) as Array<{ to: `0x${string}`; data: `0x${string}`; value?: bigint }>;
-          if (calls.length > 0) {
-            setSuccess('MetaMask signature: update ENS metadata (URL/description/image)');
-            const uoHash = await sendSponsoredUserOperation({
-              bundlerUrl,
-              chain,
-              accountClient,
-              calls,
-            });
-            await waitForUserOperationReceipt({ bundlerUrl, chain, hash: uoHash });
-          }
-        }
+        if (!infoRes.ok || !infoJson?.success) throw new Error(infoJson?.message || infoJson?.error || 'Failed to prepare ENS name records.');
+        l1Calls.push(...registrationCalls(infoJson.calls));
       } else {
         // L2 ENS: prepare calls server-side and execute via AA.
         const cleanLabel = normalizeEnsAgentLabel({ agentName: form.agentName, orgName: ensOrgName });
@@ -564,35 +567,20 @@ export default function SmartAgentRegistrationPage() {
         body: JSON.stringify(ensMetadataBody),
       });
       const metadataJson = (await metadataRes.json().catch(() => null)) as any;
-      if (!metadataRes.ok) {
+      if (!metadataRes.ok || !metadataJson?.ok) {
         throw new Error(metadataJson?.error || metadataJson?.message || 'Failed to prepare ENS Agent metadata update.');
       }
-      const metadataCallsRaw = Array.isArray(metadataJson?.calls) ? (metadataJson.calls as any[]) : [];
-      const metadataCalls = metadataCallsRaw
-        .map((c) => {
-          const to = typeof c?.to === 'string' ? (c.to as `0x${string}`) : null;
-          const data = typeof c?.data === 'string' ? (c.data as `0x${string}`) : null;
-          if (!to || !data) return null;
-          let value: bigint | undefined = undefined;
-          if (c?.value !== null && c?.value !== undefined) {
-            try {
-              value = BigInt(c.value);
-            } catch {
-              value = undefined;
-            }
-          }
-          return { to, data, value };
-        })
-        .filter(Boolean) as Array<{ to: `0x${string}`; data: `0x${string}`; value?: bigint }>;
+      const metadataCalls = [...l1Calls, ...registrationCalls(metadataJson.calls)];
       if (metadataCalls.length > 0) {
-        setSuccess('MetaMask signature: publish ENS Agent metadata');
+        setSuccess('Confirm the ENS metadata update in your wallet.');
         const uoHash = await sendSponsoredUserOperation({
           bundlerUrl,
           chain,
           accountClient,
           calls: metadataCalls,
         });
-        await waitForUserOperationReceipt({ bundlerUrl, chain, hash: uoHash });
+        const receipt = await waitForUserOperationReceipt({ bundlerUrl, chain, hash: uoHash });
+        if (!receipt.success) throw new Error('The ENS metadata transaction reverted. You can retry with the same wallet and name.');
       }
 
       setSuccess(`Smart Agent created: ${ensFullNamePreview}`);
@@ -605,6 +593,7 @@ export default function SmartAgentRegistrationPage() {
       // Sync is handled in a separate project.
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
+      setSuccess(null);
       setError(msg);
       throw e;
     } finally {
@@ -621,7 +610,9 @@ export default function SmartAgentRegistrationPage() {
     form.description,
     form.image,
     ensFullNamePreview,
-    ensAvailable,
+    canRegisterName,
+    form.agentAccount,
+    publicClient,
     ensOrgName,
     defaultA2AEndpoint,
     metadataFlags.active,
@@ -697,6 +688,7 @@ export default function SmartAgentRegistrationPage() {
                     ? 'Checking ENS…'
                     : ensAvailable === true
                       ? 'Available'
+                      : canResumeName ? 'Assigned to this smart account. You can resume registration.'
                       : ensAvailable === false
                         ? 'Not available'
                         : 'Awaiting input'}
@@ -935,7 +927,7 @@ export default function SmartAgentRegistrationPage() {
               color: palette.textPrimary,
             }}
           >
-            <div style={{ fontWeight: 800, color: palette.successText, marginBottom: '0.25rem' }}>Success</div>
+            <div style={{ fontWeight: 800, color: palette.successText, marginBottom: '0.25rem' }}>{registering ? 'Registration progress' : 'Success'}</div>
             <div style={{ whiteSpace: 'pre-wrap' }}>{success}</div>
           </div>
         )}

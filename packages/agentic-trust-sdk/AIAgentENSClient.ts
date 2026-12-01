@@ -1110,7 +1110,9 @@ export class AIAgentENSClient {
     chainId: number,
   ): `0x${string}` | undefined {
     const suffix =
-      chainId === 11155111
+      chainId === 1
+        ? 'MAINNET'
+        : chainId === 11155111
         ? 'SEPOLIA'
         : chainId === 84532
         ? 'BASE_SEPOLIA'
