@@ -1,0 +1,39 @@
+{
+  "name": "@agentic-trust/credential-adapters",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Veramo, Credo and TRQP adapters for Agentic Primitives credentials",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "type-check": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@credo-ts/core": "^0.7.5",
+    "@veramo/core": "^6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@credo-ts/core": {
+      "optional": true
+    },
+    "@veramo/core": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@credo-ts/core": "0.7.5",
+    "@veramo/core": "6.0.0",
+    "typescript": "5.9.3",
+    "@types/node": "^20.0.0"
+  }
+}
