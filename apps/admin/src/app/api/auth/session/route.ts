@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
 import { cookies } from 'next/headers';
+import { getSocialWalletCookieName } from '@agentic-trust/core/server';
 import { privateKeyToAccount } from 'viem/accounts';
 import { syncAccountToATP } from '@/lib/a2a-client';
 
@@ -65,7 +66,7 @@ export async function POST(request: NextRequest) {
 
     // Store in httpOnly cookie (secure)
     const cookieStore = await cookies();
-    cookieStore.set('admin_private_key', normalizedKey, {
+    cookieStore.set(getSocialWalletCookieName(), normalizedKey, {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
@@ -135,7 +136,7 @@ export async function POST(request: NextRequest) {
 export async function GET() {
   try {
     const cookieStore = await cookies();
-    const privateKey = cookieStore.get('admin_private_key')?.value;
+    const privateKey = cookieStore.get(getSocialWalletCookieName())?.value;
 
     if (!privateKey) {
       return NextResponse.json(
@@ -144,10 +145,9 @@ export async function GET() {
       );
     }
 
-    // Return a minimal response (don't expose full key to client)
     return NextResponse.json({ 
       authenticated: true,
-      address: extractAddressFromPrivateKey(privateKey),
+      address: privateKeyToAccount(privateKey as `0x${string}`).address,
     });
   } catch (error: unknown) {
     console.error('Error getting session:', error);
@@ -161,7 +161,7 @@ export async function GET() {
 export async function DELETE() {
   try {
     const cookieStore = await cookies();
-    cookieStore.delete('admin_private_key');
+    cookieStore.delete(getSocialWalletCookieName());
     return NextResponse.json({ success: true });
   } catch (error: unknown) {
     console.error('Error clearing session:', error);
@@ -170,14 +170,4 @@ export async function DELETE() {
       { status: 500 }
     );
   }
-}
-
-/**
- * Extract address from private key (simple validation)
- * In production, use proper crypto library
- */
-function extractAddressFromPrivateKey(privateKey: string): string {
-  // This is a placeholder - in production, derive the address properly
-  // For now, return a partial hash for display purposes only
-  return '0x' + privateKey.slice(2, 42).padEnd(40, '0');
 }

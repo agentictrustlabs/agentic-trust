@@ -42,7 +42,9 @@ Open [http://localhost:3002](http://localhost:3002) to access the admin dashboar
 2. **Required variables:**
    ```bash
    # Web3Auth (Required for authentication)
-   NEXT_PUBLIC_WEB3AUTH_CLIENT_ID=your-web3auth-client-id
+   NEXT_PUBLIC_WEB3AUTH_CLIENT_ID=your-new-project-client-id
+   NEXT_PUBLIC_WEB3AUTH_NETWORK=sapphire_devnet
+   NEXT_PUBLIC_WEB3AUTH_AUTH0_CONNECTION_ID=your-project-auth0-connection-id
    
    # RPC URLs (Chain-specific - required for each chain you use)
    AGENTIC_TRUST_RPC_URL_SEPOLIA=https://eth-sepolia.g.alchemy.com/v2/YOUR_KEY
@@ -88,10 +90,13 @@ See **[ENV-VARIABLES.md](./ENV-VARIABLES.md)** for complete documentation:
 
 ## Web3Auth Setup
 
-1. **Create a Web3Auth Account**: Go to [https://dashboard.web3auth.io/](https://dashboard.web3auth.io/)
-2. **Create a Project**: Create a new project and get your Client ID
-3. **Configure Social Providers**: Enable Google, GitHub, Twitter, Facebook in your Web3Auth dashboard
-4. **Set Environment Variable**: Add `NEXT_PUBLIC_WEB3AUTH_CLIENT_ID` to your `.env.local`
+Create a Web Embedded Wallets project in the MetaMask Developer Dashboard. Allowlist `https://www.agentictrust.io` and the exact preview or local origin used for testing. Copy the project's public Client ID and Sapphire network (`sapphire_devnet` or `sapphire_mainnet`). [Project setup](https://docs.metamask.com/embedded-wallets/dashboard/)
+
+For all four social buttons, configure an Auth0 application with the social connections `google-oauth2`, `github`, `twitter`, and `facebook`. Add `https://auth.web3auth.io/auth` to the Auth0 application’s Allowed Callback URLs and enable the implicit grant for this SPA. In **Authentication → Custom Connections**, create a new standalone Auth0 connection for this wallet project using `sub` as the user identifier. Leave it separate from existing wallet groups. Set `NEXT_PUBLIC_WEB3AUTH_AUTH0_CONNECTION_ID` to the resulting Web3Auth connection ID. The app passes it explicitly on sign-in and skips Web3Auth MFA enrollment. [Auth0 setup](https://docs.metamask.com/embedded-wallets/authentication/custom-connections/auth0/)
+
+Google and Facebook can also use their own native connections in the new project. Set `NEXT_PUBLIC_WEB3AUTH_GOOGLE_CONNECTION_ID` or `NEXT_PUBLIC_WEB3AUTH_FACEBOOK_CONNECTION_ID` to select one for that button. Provider secrets belong in the identity provider's dashboard. [Google setup](https://docs.metamask.com/embedded-wallets/authentication/social-logins/google/) · [Facebook setup](https://docs.metamask.com/embedded-wallets/authentication/social-logins/facebook/)
+
+These public values are included at build time. Configure them in the appropriate Vercel environment and redeploy. When switching projects, a returning social user receives a fresh wallet. Direct wallet connections continue to use the address selected by the owner.
 
 ## Authentication
 
